@@ -1,4 +1,4 @@
-# EpiLoad — AI-Assisted Hospital Management During Outbreaks
+# EpiLoad — Integrated AI Framework for Hospital Load Management
 
 **Senior Project II · Effat University · Computer Science · Fall 2026**
 
