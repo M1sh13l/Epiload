@@ -1,0 +1,2 @@
+PASS: 73 selected_models and frozen files byte-identical to v0.9.1 original ZIP.
+Selected manifest integrity also checked by focused pytest.

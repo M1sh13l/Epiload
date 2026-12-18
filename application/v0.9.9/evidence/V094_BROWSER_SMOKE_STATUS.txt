@@ -1,0 +1,1 @@
+New read-only role-navigation smoke script tests/role_smoke_v094.py: Python syntax compilation passed. Not executed against browser because production frontend build is blocked. Prior e2e_result.log and screenshots are historical, not v0.9.4 evidence.

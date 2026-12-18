@@ -1,0 +1,36 @@
+{
+  "scope": "pooled refit; internal threshold selection only, not independent validation",
+  "source_train_n": 28915,
+  "ktas_unique_n": 1248,
+  "train_n": 748,
+  "calibration_n": 250,
+  "threshold_n": 250,
+  "threshold": 0.07473407512267613,
+  "local": [
+    "ExtraTrees",
+    "LDA",
+    "RF",
+    "LGBM",
+    "Ridge",
+    "LR"
+  ],
+  "transfer": [
+    "ExtraTrees",
+    "BalancedRF",
+    "LDA",
+    "Ridge",
+    "LGBM",
+    "LR"
+  ],
+  "warnings": [],
+  "threshold_selection_metrics": {
+    "n": 250,
+    "l1_n": 5,
+    "high_recall": 0.9183673469387755,
+    "l1_capture": 1.0,
+    "alert_rate": 0.5,
+    "precision": 0.36,
+    "ap": 0.7920261626775764,
+    "auc": 0.911869225302061
+  }
+}

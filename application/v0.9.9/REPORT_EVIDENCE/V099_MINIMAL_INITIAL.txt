@@ -1,0 +1,42 @@
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+/home/oai/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-lcybnar5 because there was an issue with the default path (/home/oai/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+2026-12-15 07:52:48,842 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2026-12-15 07:52:48,842 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+2026-12-15 07:52:48,860 INFO alembic.runtime.migration: Running upgrade  -> 0001, initial schema
+2026-12-15 07:52:48,900 INFO alembic.runtime.migration: Running upgrade 0001 -> 0002, clinical charting
+2026-12-15 07:52:48,929 INFO alembic.runtime.migration: Running upgrade 0002 -> 0003, staff profiles and scheduling
+2026-12-15 07:52:48,957 INFO alembic.runtime.migration: Running upgrade 0003 -> 0004, patient obstetric profile, notes, care messages
+2026-12-15 07:52:48,979 INFO alembic.runtime.migration: Running upgrade 0004 -> 0005, positions attending care plans appointments
+2026-12-15 07:52:48,994 INFO alembic.runtime.migration: Running upgrade 0005 -> 0006, progress note format
+2026-12-15 07:52:48,999 INFO alembic.runtime.migration: Running upgrade 0006 -> 0007, transfer module
+2026-12-15 07:52:49,050 INFO alembic.runtime.migration: Running upgrade 0007 -> 0008, Separate ED simulation observations, without changing inpatient inventory.
+2026-12-15 07:52:49,055 INFO alembic.runtime.migration: Running upgrade 0008 -> 0009, Patient-level ED encounters, events and daily reconciliation.
+Revision ID: 0009
+Revises: 0008
+2026-12-15 07:52:49,065 INFO alembic.runtime.migration: Running upgrade 0009 -> 0010, Track server-side inactivity; revoke legacy sessions on upgrade.
+2026-12-15 07:52:49,068 INFO alembic.runtime.migration: Running upgrade 0010 -> 0011, Explicit transport employee assignment; legacy trips require dispatcher confirmation.
+2026-12-15 07:52:49,285 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2026-12-15 07:52:49,286 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+2026-12-15 07:52:49,292 INFO alembic.runtime.migration: Running upgrade 0011 -> 0012, Preserve missing oxygen support instead of asserting room air.
+PASS 0011 -> 0012 migration, staff preserved, foreign keys
+2026-12-15 07:52:49,622 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:52:49,836 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:52:50,053 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:52:50,596 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 401 Unauthorized"
+Traceback (most recent call last):
+  File [35m"<frozen runpy>"[0m, line [35m198[0m, in [35m_run_module_as_main[0m
+  File [35m"<frozen runpy>"[0m, line [35m88[0m, in [35m_run_code[0m
+  File [35m"/mnt/data/final099/EpiLoad_v0_9_8/backend/scripts/verify_v099_minimal.py"[0m, line [35m37[0m, in [35m<module>[0m
+    res=client.post("/api/auth/login",json={"username":name,"password":pw});assert [1;31mres.status_code==200[0m,(name,res.status_code)
+                                                                                   [1;31m^^^^^^^^^^^^^^^^^^^^[0m
+[1;35mAssertionError[0m: [35m('manager', 401)[0m

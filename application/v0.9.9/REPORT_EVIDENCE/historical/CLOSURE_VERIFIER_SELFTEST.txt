@@ -1,0 +1,10 @@
+test_atomic_checkpoint_retries (__main__.TestClosure.test_atomic_checkpoint_retries) ... ok
+test_fallback_excludes_private_files (__main__.TestClosure.test_fallback_excludes_private_files) ... ok
+test_fixture_connection_closed (__main__.TestClosure.test_fixture_connection_closed) ... ok
+test_locked_clone_still_exports (__main__.TestClosure.test_locked_clone_still_exports) ... ok
+test_only_owned_process_stopped (__main__.TestClosure.test_only_owned_process_stopped) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.017s
+
+OK

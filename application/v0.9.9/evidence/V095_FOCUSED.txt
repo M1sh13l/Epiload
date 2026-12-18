@@ -1,0 +1,2 @@
+
+INCOMPLETE: full seeded focused pytest exceeded 45-second tool limit; see V095_MINIMAL_API.txt for separate successful minimal API checks.

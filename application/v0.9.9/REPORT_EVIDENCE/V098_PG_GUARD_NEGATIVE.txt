@@ -1,0 +1,4 @@
+ImportError while loading conftest '/mnt/data/work098/EpiLoad_v0_9_7/backend/tests/conftest.py'.
+tests/conftest.py:20: in <module>
+    raise RuntimeError("Refusing PostgreSQL schema reset: require a disposable local epiload_test DB and EPILOAD_ALLOW_TEST_SCHEMA_RESET=YES")
+E   RuntimeError: Refusing PostgreSQL schema reset: require a disposable local epiload_test DB and EPILOAD_ALLOW_TEST_SCHEMA_RESET=YES

@@ -1,0 +1,35 @@
+{
+  "name": "KTAS adult direct word+character LR, without saturation",
+  "status": "experimental; not integrated or clinically validated",
+  "training_n": 1253,
+  "target": "KTAS_expert",
+  "features": {
+    "numeric": [
+      "Age",
+      "SBP",
+      "DBP",
+      "HR",
+      "RR",
+      "BT",
+      "NRS_pain",
+      "map",
+      "pulse_pressure",
+      "shock_index"
+    ],
+    "categorical": [
+      "Sex",
+      "Arrival mode",
+      "Injury",
+      "Pain",
+      "Mental"
+    ],
+    "text": [
+      "Chief_complain",
+      "normalized"
+    ]
+  },
+  "artifact_sha256": "32b6b31c6e1143d2352f9e9b5b02cbaf41bdbc9dded9386b2fe7b8c49363eb10",
+  "input_contract": "Original KTAS coded fields only. Numeric derived fields and normalized text as implemented in run.py. Not a deployed API schema. Do not use for children or actual medical decisions.",
+  "reloaded_predictions_match": true,
+  "training_scores_not_reported_as_validation": true
+}

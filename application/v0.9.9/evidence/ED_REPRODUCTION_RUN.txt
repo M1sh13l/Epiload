@@ -1,0 +1,8 @@
+JED02 7 predictions; peak 54.97 %
+JED03 7 predictions; peak 58.71 %
+JED04 7 predictions; peak 71.56 %
+JED05 7 predictions; peak 70.21 %
+JED06 7 predictions; peak 77.86 %
+JED07 7 predictions; peak 58.35 %
+JED08 7 predictions; peak 77.66 %
+PASS: migration, idempotence, actual Ridge inference, foreign keys and downgrade

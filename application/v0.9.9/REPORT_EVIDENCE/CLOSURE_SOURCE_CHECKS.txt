@@ -1,0 +1,1 @@
+Python py_compile: targeted.py and audit_support.py passed. TypeScript parser: 29 files, zero syntax errors. Source syntax only; no post-patch typecheck or production build here. Backend unchanged; no dependency installation or full 145-test repeat. Original v0.9.9 ZIP retained.

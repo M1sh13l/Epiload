@@ -1,0 +1,13 @@
+account,BLOCKED,FAIL,INFO,PASS,REVIEW,UNTESTED
+admin,1,1018,78,4083,711,6
+jed06-bed-manager,1,141,48,1055,182,0
+jed06-charge-nurse,9,945,98,2617,732,1
+jed06-clinician,12,536,104,1674,422,1
+jed06-cno,8,945,131,2636,1295,1
+jed06-coordinator,4,240,77,1355,274,1
+jed06-dispatcher,1,242,42,972,201,13
+jed06-head-nurse,1,808,96,2408,1129,576
+jed06-icu-clinician,7,547,84,1717,445,384
+jed06-icu-head-nurse,7,155,22,618,234,138
+setup,1,0,1,4,0,2
+signed-out,0,18,0,73,0,0

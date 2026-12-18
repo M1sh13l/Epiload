@@ -1,0 +1,6 @@
+hospital_id,adult_general_physical_beds,adult_icu_physical_beds,other_beds_not_modeled,icu_ventilators_total,icu_isolation_beds_total,ambulances_total,data_origin,legacy_A_restored
+JED01,100,20,,8,4,3,synthetic_assumption,0
+JED02,72,12,16,5,3,2,synthetic_assumption,
+JED03,180,36,84,18,8,4,synthetic_assumption,
+JED04,480,72,155,48,18,7,synthetic_assumption,
+JED05,320,50,130,35,14,5,synthetic_assumption,

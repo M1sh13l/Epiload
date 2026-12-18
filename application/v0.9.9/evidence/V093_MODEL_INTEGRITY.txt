@@ -1,0 +1,3 @@
+73 original selected_models/frozen files compared; changed=[]
+Selected manifest: {'checked': 19, 'mismatched': [], 'ok': True}
+Frozen manifest: {'checked': 70, 'mismatched': [], 'ok': True}

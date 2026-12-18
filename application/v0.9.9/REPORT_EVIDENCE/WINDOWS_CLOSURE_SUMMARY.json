@@ -1,0 +1,69 @@
+{
+  "source_archive_sha256": "ba74646e5891b3fcf77f8a48f1aaeba8c9a1ba726071e2ab0ef50d7af8f3570e",
+  "counts": {
+    "INFO": 2,
+    "PASS": 304,
+    "FAIL": 20,
+    "REVIEW": 24,
+    "UNTESTED": 2
+  },
+  "pass_by_check": {
+    "local frontend build": 1,
+    "database isolation": 1,
+    "isolated startup": 1,
+    "process cleanup": 1,
+    "private cleanup": 1,
+    "persona login": 15,
+    "permission contract": 15,
+    "Ward board readiness": 5,
+    "Ward chart loading": 5,
+    "direct route permission": 44,
+    "shared title mapping": 26,
+    "visible error panels": 26,
+    "sidebar identity readability": 16,
+    "applied theme": 23,
+    "horizontal overflow": 23,
+    "Ward whole-unit selection": 1,
+    "Ward selected chart settled": 3,
+    "API authorization": 30,
+    "hospital scope": 5,
+    "capacity formula": 22,
+    "cross-hospital denial": 12,
+    "navigation permissions": 5,
+    "restricted page title": 18,
+    "axe-core scan": 3,
+    "cross-dashboard capacity API parity": 2
+  },
+  "review_by_check": {
+    "accessibility manual review": 23,
+    "failed request": 1
+  },
+  "failed_nodes": {
+    "avatar": 20,
+    "blood": 2
+  },
+  "screenshots": 23,
+  "completed_personas": [
+    "admin",
+    "bed_manager",
+    "charge_nurse",
+    "consultant",
+    "coordinator",
+    "director_of_nursing",
+    "dispatcher",
+    "head_nurse",
+    "manager",
+    "regional",
+    "resident",
+    "resource_officer",
+    "specialist",
+    "staff_nurse",
+    "transport"
+  ],
+  "local_build_receipt": {
+    "exit": 0,
+    "command": "npm run build",
+    "finished": "2026-12-15T13:22:26.451759+00:00",
+    "frontend_hash": "0a417d4070dad07eade691713edc45927ee7a3eeb9e2e9fc22b6ab53c7f9d35b"
+  }
+}

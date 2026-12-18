@@ -1,0 +1,4 @@
+Baseline: EpiLoad_v0_9_6_Secure_Workflows_Candidate.zip
+Baseline ZIP SHA256: e8728ac601246fb6b2e80cf29f511c650e42fb377102f7fbcd3871375d8cbe35
+Protected files compared: 88; mismatches: 0
+No modifications to frozen model, dataset, selected-model reports or original-requirements files.

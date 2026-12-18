@@ -1,0 +1,6 @@
+{
+  "text_weight": 0.3,
+  "threshold": 0.3014293792175202,
+  "policy": "five_class_threshold",
+  "temperature_unit": "Fahrenheit"
+}

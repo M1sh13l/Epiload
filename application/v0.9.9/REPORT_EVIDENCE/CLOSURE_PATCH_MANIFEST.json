@@ -1,0 +1,271 @@
+{
+  "baseline": "0.9.9",
+  "protected": {
+    "backend/epiload/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/epiload/access_policy.py": "dd96900e68870bf6dc0e80fc20e809da970692ea675c7089db339e8fc5563dd3",
+    "backend/epiload/assignments.py": "df4192b5be8ccc61fdde05f0dbcb0ff338aa395d33199f20004128506364657c",
+    "backend/epiload/clinical.py": "ba9f791a9b3df4c05f6b969e3c6f11a7b0399b6bd9b0d1dbc452b0d597651587",
+    "backend/epiload/config.py": "bb15f0f615f04a1faa3da98eef1e01d0bc80fa8365b4c4e03c18e56d1ff2128d",
+    "backend/epiload/db.py": "8a2f5770c8a6e6c057d7181bc221db5d9c370f7d4243462870ed6aa9ab618c3e",
+    "backend/epiload/ed_encounters.py": "5d1f4bf046517f4ae03526636bd644f502d6e4dbe1a53210490150d067a475a2",
+    "backend/epiload/ed_flow.py": "9cfdd7b9f6eec13840f698ee7c092247b536e5dabbc5ec132dc0e0bc7d1d449d",
+    "backend/epiload/forecasting.py": "63c2245dd13ef7ca27f777066e51b6b18b2efd28a3bcee0caaad3e07d8f427af",
+    "backend/epiload/frozen_models.py": "a033fa12371b6b67a25dd767188993384da9c0e8f72114d22ecad136be79450c",
+    "backend/epiload/inventory.py": "212be69b24518b9b1ffc0244b8644ffdf1f01847ddab5f18ed84efdd75e5b36c",
+    "backend/epiload/main.py": "0504e909689d382b23bb14c5e8036d502ab3b18fb7dfef8e8f0b31822a142fdc",
+    "backend/epiload/migrate.py": "d79093603b6fa86bdf6aaf3f0aa1ae75eeeda7dcecbdbd986317097d99880df2",
+    "backend/epiload/migrations/env.py": "44709cc09031aeb7d60dfe44297524656a2842fecaca87add55460ef8a96ddfa",
+    "backend/epiload/migrations/script.py.mako": "3bdec0e28b42bc77b6f75d3cb15e0b098f30970c8a246c87a43dc6b446641f41",
+    "backend/epiload/migrations/versions/0001_initial_schema.py": "6ceeba326450572a7443b4f5c14051176735082ada1583838cdc963bc97ed373",
+    "backend/epiload/migrations/versions/0002_clinical_charting.py": "d52501eb69bf721cf0acde044da43adb03425d8af6303fe4290f3c3293a38cf4",
+    "backend/epiload/migrations/versions/0003_staff_profiles_and_scheduling.py": "bcd5656c4b1bac813c3a16ec7f5814f91aaf4d9007181b0bd338e43a89645ca3",
+    "backend/epiload/migrations/versions/0004_patient_obstetric_profile_notes_care_.py": "44355ff8ddb8ded84fbdaf3c80272db35e50ab563bafc76006d7bc478e50f3db",
+    "backend/epiload/migrations/versions/0005_positions_attending_care_plans_.py": "e0c8768a63b1106e68a6a55f96d43c31da35644afaa77d21141c01ebb3579fa7",
+    "backend/epiload/migrations/versions/0006_progress_note_format.py": "6512688e8785b08c5023f5074999e77f2aae125c70cbd85caa8520d4657e1da8",
+    "backend/epiload/migrations/versions/0007_transfer_module.py": "bef2ae2a12c84e4ed1fa38951c769ea67aaaa787194fc4e041e535b61d7daa18",
+    "backend/epiload/migrations/versions/0008_ed_flow.py": "bf9581d3014f89a65b33ae9b25e7b0b108d0d580e95d6adc1536042bf8be5401",
+    "backend/epiload/migrations/versions/0009_ed_encounters.py": "e9f8aa6aea66ad2047c18c7e492103ec4ba7c5e84bbb812bca1b48ee298789a4",
+    "backend/epiload/migrations/versions/0010_session_activity.py": "2002db334f95f733641ec82159890ea5b5a1395dc8e613879f92b63aff258e8a",
+    "backend/epiload/migrations/versions/0011_transport_assignment.py": "66f82d7dbf3623eca300a62276b5acb24e3918aaf72e09ac9e7213c085fb8ea5",
+    "backend/epiload/migrations/versions/0012_unknown_oxygen.py": "4fd16bbfde3e9c74e79ad40087684b2973f3bff7592ae0616511587da80bbd7f",
+    "backend/epiload/permissions.py": "d8609e095eba46f9aedff7f50ddc9e65d3dbe4e2269bcd1a139820fb32ab0b6c",
+    "backend/epiload/routes.py": "88d978b30b8dd5ee347aa7962de0ea323cd211cda96a46b0a63fefb19ba5136c",
+    "backend/epiload/routes_care.py": "07cf9e1aefc790e2ec427a6a7e79093fd795c8359c405d75dee9f4519333946f",
+    "backend/epiload/routes_clinical.py": "3146daeb83538edf2de843ce2bb2438bcdfeed2c3d628051658e30faf73c5945",
+    "backend/epiload/routes_staff.py": "fe92e8448f47d0ff51897b63c2642561b1b76c26514a843598a8b98d4159215b",
+    "backend/epiload/routes_transfer.py": "38af45947c2cb5728ae6e1300139c6c72eb53b6cc6fb54b725fc5ed6897928fc",
+    "backend/epiload/scheduler.py": "672f3f378e55d28a0ab7763d4898d1ec24221e06021a5a430c6b0c22949acd90",
+    "backend/epiload/security.py": "f410337444416e8bb125a34387ebdaa83e17948ae2d58c1a4792e7fe4cb6d89c",
+    "backend/epiload/seed.py": "34a81de2b7631b94928fd5aeaa7bb542dae7eb9bfd493ba20730afa2b8d29758",
+    "backend/epiload/selected_adapter.py": "dbe8ef53f5a8545068bc2cbd61ef4c91163d6fb0aeb1890a0d98f7bae6968e1b",
+    "backend/epiload/staffing.py": "64c40fd4af168e3f90e0494af48eb254d230ef739b04e9b284e5b349ace5a9a9",
+    "backend/epiload/tables.py": "0d43d5fffd50fc4cc9e42e9710ec32c687b60d14e64be73258e57ae54fea1d26",
+    "backend/epiload/transfers.py": "15d9dcd8768034d0636c209d2a39ec357b0258ad9ba474fc8097f4cdfb90735b",
+    "backend/epiload/workflow.py": "63ec5587a3d4f9eceb00aa0e55fc3eee2b7313671477abbe8cd1a63b80f7b910",
+    "backend/frozen/artifact_manifest.json": "978d70d978aa67a7d8621634d571f699279369540c357f16e967c31964897ec4",
+    "backend/frozen/models.py": "cc3c39c39d91036820b4452866a5ee24f43e0c6c1aee6fb18866bec1cf191759",
+    "backend/frozen/vendor/coordination/README.md": "93abff04fd733f3f9de2b21874b7e01c2ecc1bda17cd5f828526b0b786e95ccf",
+    "backend/frozen/vendor/coordination/dataset/epiload_model3_dataset_v1/README.md": "c39c40735905af9320bf22083ee809c775aaa41f9ada6f5ddb5c17d10e5b6235",
+    "backend/frozen/vendor/coordination/dataset/epiload_model3_dataset_v1/ambulances.csv": "c83859f2fdeb180504490fcbefa237ebb563d7064cd0c85933ea383a17c573d4",
+    "backend/frozen/vendor/coordination/dataset/epiload_model3_dataset_v1/decision_capacity.csv": "328dc0554aca3829bcbb8c45b16598ea2749639e92677c9d9d1e0df4b7d11394",
+    "backend/frozen/vendor/coordination/dataset/epiload_model3_dataset_v1/decision_resources.csv": "deaf43f29f69fcd6c875ea9292079b591578d86bd5e469d36a6c6cad9cea84a2",
+    "backend/frozen/vendor/coordination/dataset/epiload_model3_dataset_v1/hospital_capabilities.csv": "83d154a3ff3bb4b1d9189b681ca7f85e746a394be4228257494a8bf7b0c6b5ff",
+    "backend/frozen/vendor/coordination/dataset/epiload_model3_dataset_v1/hospital_capacity.csv": "daebabdf2a3b6436f824d1753d955200ef06e0b626110676abb357b4ecef8db7",
+    "backend/frozen/vendor/coordination/dataset/epiload_model3_dataset_v1/hospitals.csv": "44d97a5d7c34441a84d71e5d10b654639dd8ea2202877a99806274a73210164c",
+    "backend/frozen/vendor/coordination/dataset/epiload_model3_dataset_v1/model2_history.csv": "53f39a9bab966cfe6d4499490baac67c492fc6cc5ff04b953f380ac2982231c1",
+    "backend/frozen/vendor/coordination/dataset/epiload_model3_dataset_v1/scenario_routes.csv": "8176347565cd802f4381b2618b6f94a02d64cfcaa33caa12ff131d6fe2c0964e",
+    "backend/frozen/vendor/coordination/dataset/epiload_model3_dataset_v1/sources.csv": "2957e4cbda2d60b517160f9331149401686af8b4839e6857aa09fe596d2e67c1",
+    "backend/frozen/vendor/coordination/environment.json": "40812e3a2dba424e31a902780d40e92edf7f402c7b017982b58d5f07ec9908db",
+    "backend/frozen/vendor/coordination/models/results/general_forecast.joblib": "50dcd34d5acf0c860ec57f9ce37640ef22eb6391125081611a23dd173c85bb33",
+    "backend/frozen/vendor/coordination/models/results/general_warnings.joblib": "c269b5e0b5179970945a9e5b612bd80d94fd31a894f82b79ac1e2736ec13c573",
+    "backend/frozen/vendor/coordination/models/results/icu_forecast.joblib": "58cef6d82a76705b59cbc8e45b8d0969e2e15ed2949d2a689d1ccf89ca1a89fa",
+    "backend/frozen/vendor/coordination/models/results/icu_warnings.joblib": "7a51f97f38ff216a1b6b8dfb9618fee872a9127b7dcb833b02b18a92fba69aa7",
+    "backend/frozen/vendor/coordination/models/train_departments.py": "8fcec540d3ec83522c1eafb1e6aa01c4df15d8968a63fda391096f4f5afd731f",
+    "backend/frozen/vendor/coordination/warning/refine.py": "e721db350dcac223d3ee1d827a164280429ffc4e38369b4a54e2a70a7b46d1fa",
+    "backend/frozen/vendor/coordination/warning/results/general_90_refinement.joblib": "b857bddc73066aefdc12217e57e44297810ca92ecfe7d806cdfb4ea5b937f7c5",
+    "backend/frozen/vendor/coordination/warning/results/icu_90_refinement.joblib": "c8214d25f77506925cba0643794ed2be295d8eb1925c516a84be52ff05b170ae",
+    "backend/frozen/vendor/triage/README.md": "88a8827b7f58e182e7e1b87afe2f3df6df5b15477e1e5740d0fc4991afea5e8f",
+    "backend/frozen/vendor/triage/epiload_final/README.md": "88a8827b7f58e182e7e1b87afe2f3df6df5b15477e1e5740d0fc4991afea5e8f",
+    "backend/frozen/vendor/triage/epiload_final/api.py": "8722951d4f24c1e4758a77b8ad6bcc8d0c203b6da7b2e4db0db158699b1a94a3",
+    "backend/frozen/vendor/triage/epiload_final/evaluate.py": "18ab74a42ebafa5c1dcf8aa1ecf08ac7ee4fb0f11068edf0222e8e0afb8895e4",
+    "backend/frozen/vendor/triage/epiload_final/final_metrics.json": "c6553339a2fd15ba4bdb223b1fe3315a5126a816ed40d44f2cc7f97c1d703b9d",
+    "backend/frozen/vendor/triage/epiload_final/freeze.json": "16edbb3c80932738e0736d40c041189b66aecc3ed97feb53047fceaa23f806aa",
+    "backend/frozen/vendor/triage/epiload_final/sample_assessment.json": "a1066b055ba5f52d09ed10e9fc4f4883e9f0abad9b95d6f6fb8bdcbe404771b1",
+    "backend/frozen/vendor/triage/epiload_hierarchy/compact_preprocessor.joblib": "efe4a5979087bbab9f0057da2c3d5940dbd95041b549d85b6f72dafbe19291b8",
+    "backend/frozen/vendor/triage/epiload_hierarchy/full_preprocessor.joblib": "6c8c982215d1eb6f467ac3f1a5e2bd83d593f8f6dda49fdfaa51ef880d470f7a",
+    "backend/frozen/vendor/triage/epiload_hierarchy/gate__compact__LightGBM.joblib": "a30851dee76cec37336ea8854889c2b7239c127398e099a5786f4b552618dfbd",
+    "backend/frozen/vendor/triage/epiload_hierarchy/gate__compact__RandomForest.joblib": "854802590ddc76ef29cc8110e2b940863e0b2c40dffd96a01bd4c6876a48bcb0",
+    "backend/frozen/vendor/triage/epiload_hierarchy/gate__full__LogisticRegression.joblib": "935e0ce0cbe2c317f6b96c28b17fdcd67e5ba35571240f52478f9f700529bbf8",
+    "backend/frozen/vendor/triage/epiload_hierarchy/lower__full__SGD.joblib": "c7b2c509b4dee059bd3be2a8c755bfa8835ab53216290e17af41334a4d260495",
+    "backend/frozen/vendor/triage/epiload_hierarchy/upper__full__LogisticRegression.joblib": "663048f7fa5bf6b66df01d246e84d19f83c642001913cedab23dddcf97b648e6",
+    "backend/frozen/vendor/triage/epiload_hybrid/ensemble.joblib": "03b8891e05b6899769aa75dffb96a05d2aa3c473214dfbae330b894f66e438a5",
+    "backend/frozen/vendor/triage/epiload_hybrid/ensemble.py": "3cffef0cc3ec11bd130f97468f99553a7c90b7ce34588005cfdf96908fbf8b58",
+    "backend/frozen/vendor/triage/epiload_hybrid/workflow.py": "0a8536073069770dc50a826408ed5f40218af4db1fbb6c4d58eddbeae7808f21",
+    "backend/frozen/vendor/triage/epiload_refinement/gate__full__lr_rare2.joblib": "cec584697b6bd306f5833db454cbe47338e084c9038b3e25a3843d9d62b20805",
+    "backend/frozen/vendor/triage/epiload_refinement/no_history_lower_calibrators.joblib": "da3080fd050b850d237ffe46d655b7d01d7ea67bb005e8caec099a3a34fc7589",
+    "backend/frozen/vendor/triage/epiload_refinement/no_history_upper_calibrators.joblib": "88bff6253e01efd264e344460b5e62a8d6c677c24a123ef594c794b5ed205659",
+    "backend/frozen/vendor/triage/epiload_stage4/engineer_features.py": "49b59207b272528e70c5325f2aa15a88aa4a8d2a8fd5ff55758a3c767add197f",
+    "backend/frozen/vendor/triage/epiload_stage5b3/clinical_nlp.py": "822eacfdb9c1bc02a8709f8f1e8ed869fd2952c574fc9887f28c133993e6cd7d",
+    "backend/frozen/vendor/triage/epiload_stage5b3/prepare_training.py": "6f18be82bf4b56ad38f948e75d7a1b3c1c147370cdd7dbd0d99083617000bc79",
+    "backend/frozen/vendor/triage/epiload_stage5b3/refine_vitals.py": "d29857871eea65716ead34bad0bfb47d7f7d826a31fb2a12d21c145339c6d6ce",
+    "backend/frozen/vendor/triage/epiload_stage5b4/clinical_safety.py": "1c3dc43234a7e35a239ab10b1468f335e1e36999b6ba45450b72b6b33f2f34e0",
+    "backend/frozen/vendor/triage/epiload_unified/candidate_manifest.json": "004d15979ca55698a0b984e5c0cc84fea661f3c4f0fa995920acb9c0b2f51fac",
+    "backend/frozen/vendor/triage/epiload_unified/ktas_adult_word_char_candidate.joblib": "32b6b31c6e1143d2352f9e9b5b02cbaf41bdbc9dded9386b2fe7b8c49363eb10",
+    "backend/frozen/vendor/triage/epiload_unified/manifest.json": "8e25c7b42be288541297f9a83824372818b314c10c7f965d69ad4419e605dab3",
+    "backend/frozen/vendor/triage/epiload_unified/screen_models.joblib": "4b30e6093e8c70d970848c7f4d7c8d0c9d02e80bb446b5e5b0b8916a35a97309",
+    "backend/frozen/vendor/triage/epiload_unified/screen_training.json": "3b54e4ddc06f89ba39986bbf10d6f1d59f98481814c8531b4664a836293f8375",
+    "backend/frozen/vendor/triage/epiload_unified/unified.py": "9f297191b81be479d3a6ff40deeba92e90a7890491df5ad31dfda2ece34b3ee9",
+    "backend/requirements-dev.txt": "d08c64a84bb3ad2cbfb1564a457a7f94c8d661275a0ea200231a9937a5c18149",
+    "backend/requirements.txt": "ec125ca66aadc54e6fd63479311386472472c2fdfa69a26a5df570c3eb0bc5e4",
+    "backend/scripts/final_local_acceptance.py": "1fc502dec6c3aabc19aaafcd3b3b3ed61cdb84e8c8368202e528520ef9dc4c90",
+    "backend/scripts/permission_matrix.py": "92e45b35e2f952fbffca1d2ed88c9eed3ab7a8024e832a3e191af3f49e2f7bde",
+    "backend/scripts/precompute_triage.py": "505a088da3b0cd464636d1676fc5f3f629e9e450b2832aed2ab01853a55a8fe1",
+    "backend/scripts/verify_ed_integration.py": "ad9b6d39ee0f44a7bd23a551493c647e0a8eec970b4a71f3105580c6c82e0c5b",
+    "backend/scripts/verify_v095_minimal.py": "be44f9fb9834eab48cb0e74a31f01633092c547d2d3924b25879344126306f78",
+    "backend/scripts/verify_v096_minimal.py": "24a8f7678043aed712cba0a00d55d9f43fee721dc2f9b77033968cb656607d44",
+    "backend/scripts/verify_v098_transport_minimal.py": "5bcc165de2d3ef34413203f9d392d6c1d8aa10d714c87bbee2630d36b68573fb",
+    "backend/scripts/verify_v099_minimal.py": "cac77de1678b6098dd81bd647eda937882556789e20c11887e2f02aa9b3bf9b6",
+    "backend/seed_data/hospitals.json": "24cc009ea58c40d8b8841307b30a019491fb6aad0a07f71a106416a82214ea13",
+    "backend/seed_data/model1_seed_triage.jsonl.gz": "c7151960c5687915d0975c22eab5163454c5d9866e74e5ecc2b4cba10927776e",
+    "backend/seed_data/nhamcs_2022_adult_test.csv.gz": "600b120c2c11e45a0b212ac104b5d773d77ed721f730f0a919001d2062cc9797",
+    "backend/selected_models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/selected_models/load/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/selected_models/load/capacity_outputs.py": "029066435a53460b5574465c2c60c52bcfbeb38e5e02f9f9d6f3c47eafc33490",
+    "backend/selected_models/load/ed_demo.csv": "e6558bc3b08a6e8892aa15ade4015ac3db40cfed98be8021fada4220db6b33d3",
+    "backend/selected_models/load/experiment.py": "2906fe89d660377cba642232e8df9441f08f195834e9faef44a3c3171e923b78",
+    "backend/selected_models/load/hospital_engine.py": "6e063fc447bad0dc995bd3fe50df9f6bab88840e5dcdf91a6291c980ab56e631",
+    "backend/selected_models/load/inpatient.py": "4b61b714ae39f681b20fd33983363fe51d50cb9a674ec7fcd683bbcf0ba66dc8",
+    "backend/selected_models/load/model.py": "2a13ace6f0e6816b91c8f58679cde1e71fa052c05f212a9de0aea7f89278bffb",
+    "backend/selected_models/load/refine.py": "e721db350dcac223d3ee1d827a164280429ffc4e38369b4a54e2a70a7b46d1fa",
+    "backend/selected_models/load/results/ed_ridge.joblib": "aeb072eff2085a035b6b045c427f23825c4fc819c5cd0df3986a0943f84065b0",
+    "backend/selected_models/load/results/general_bundle.joblib": "90c54076fca57d15a4b4b29627c21c8f2fed700d3975bac87d4f3b39dff9a30d",
+    "backend/selected_models/load/results/icu_bundle.joblib": "1d4780d1f543cd49c43b1acebec89ea4804c5ac129f23413173bfefddb5a6b8f",
+    "backend/selected_models/load/results/original_warning_policy.json": "c0d3469299a2e18958cb6df308a63f44c6356f16cbd23a7dae6f2cf669a247a2",
+    "backend/selected_models/load/train_departments.py": "8fcec540d3ec83522c1eafb1e6aa01c4df15d8968a63fda391096f4f5afd731f",
+    "backend/selected_models/manifest.json": "15219b09d98563badc1ea2bcccef234de34e73bb91a2184787fbbd901193f06c",
+    "backend/selected_models/triage/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/selected_models/triage/model.py": "a0b0c2255ea2dcfd59cecf34a9b4366283846aa753e4a22b785cd6c2286fc59f",
+    "backend/selected_models/triage/models/catboost.cbm": "2fbc427bfb6e0e464bed4f8d35d70f81395dc9d03bef87810e353d37002f38a7",
+    "backend/selected_models/triage/models/config.json": "7f4690a450a9f8e6d1585d434b8593ed0bb2698f3e3063dece5ca8fea76a62bf",
+    "backend/selected_models/triage/models/text_components.joblib": "0df2704d46f825a92365c0150a2a08d7b7a51c3b3aa0a037e8915cafb0c877be",
+    "backend/tests/conftest.py": "65a2ddf43c9ac6a64fa2b26b127e2f00147a0699171a06ce06fd75e36d982cab",
+    "backend/tests/test_clinical.py": "2bdc3aa01f1d370c1e1f7ad9f7459fb321b1af1b4b9e91beb49378cbfc446144",
+    "backend/tests/test_coordination_audit.py": "c64b49780b9ce3c25104b462aa5a828b36759ec9cacc0ccb78efbb00d386f5bd",
+    "backend/tests/test_ed_encounters.py": "5175b6dc94328a3e7a31efbceb761bc2a540917d5268da5322896f4118a4ce9b",
+    "backend/tests/test_ed_flow.py": "a875bb6b4e26c070083c9f9d989034a77f51a7b6e31c764f82f3131c16ad415f",
+    "backend/tests/test_permissions.py": "0deca2c1546e5333121586391185ff92dd84bf7fd1e96601c0a9c69071f87c76",
+    "backend/tests/test_platform.py": "8beb331f5b73d28fef35b146c20a9c727fee78ab25b765dddfd3848c6dc03496",
+    "backend/tests/test_selected_integration.py": "496447900891c937fb9989794ce2f809d0efb8f0e731262cf91ac0d91a8788a6",
+    "backend/tests/test_staff.py": "658f990479ff315f6dcac1a28caf8d5ec3feed3e9761e597f496f3d2ea0a6ed6",
+    "backend/tests/test_v05.py": "4c8f549ba2900929a8e1a2ed3f113a2831179573762ab47fab1606b64bd98f8e",
+    "backend/tests/test_v06.py": "1b52435ef224df283fdc00f4f1508b9c477dd1e2617c007912a01b5e0e2f8279",
+    "backend/tests/test_v07.py": "13868e442fad9aaa8e91024e04e788792027a2f6ed4b20556dd52878f745509a",
+    "backend/tests/test_v08_transfers.py": "bda9cf1642898e332bcc4d687348245cc2abc2c44c6f28c6b32513c6a3eb4438",
+    "backend/tests/test_v093_integration.py": "8604c33f21be50d92f35e7f50c3e8dce63aaa836dd7f0cf61bf8a1c274795081",
+    "backend/tests/test_v094_release.py": "5b745f64e484c3d3180e11392dc502035123ea16fe10c3e552ee7f39d0715fd5",
+    "backend/tests/test_v095_verification.py": "ea33605cd6eff92a9158b5160721b8ac3a54972a87812b420fe7ea5bc052b224",
+    "backend/tests/test_v096_policy.py": "b284553ecc53db31f6c4a205c78ccac7f4f19c64671720166fcddd83c36b8ecd",
+    "backend/tests/test_v097_personas.py": "eb8e61813b692dedb61a0b374ea493d61ef43d14b1495601b6861920485ab577",
+    "backend/tests/test_v097_stabilization.py": "dd462e04410644ec792570bd40dfe5f55ac0d259d5c534ac83bff15dd0a27e16",
+    "backend/tests/test_v098_transport_scope.py": "381c24e826ca056a8aa85dc310cc331c222448765ab19efcf3abd87f9156d140",
+    "backend/tests/test_v099_closure.py": "0cd9f5ac1f60f3f870bfe6dfa896020abec96531c720a2a0a9dcedb8fb8add7c",
+    "frontend/package-lock.json": "eee37ea66a945bac3979a49efc3efb58e3b5b2600815006cf27cccaf1f8bf1fa",
+    "frontend/package.json": "8f5d428c168c62efc32dc9f472d94af89b0d472302dad2e0033f5fb87ffacd18",
+    "frontend/public/brand/epiload.ico": "76796bd1cc63c7d8a606b43be037925668248f14dbb9f2c5cc0401fc8714764d",
+    "frontend/public/brand/login-bg.jpg": "bf272aafdd1d219033cc65b0b774d2a64390cdb8ab537c62a8bb0555cc6cd30d",
+    "frontend/public/brand/logo-full.png": "366cd52f8b8435bc49b8d3f4289c27cac9648c6ea3ac29ae5aae63ce1291e84f",
+    "frontend/public/brand/logo-icon.png": "9cc52fe87e6795c11b0ae4fda9e83f1d49bb72ce656e4456bfc62ae88f145b4a",
+    "frontend/public/favicon.png": "f1938291021ee1103a696cfc441428af21d0177bb56799ae53fe1711e6231103"
+  },
+  "files": {
+    "REPORT_EVIDENCE/ACCEPTANCE.md": {
+      "before": "5eeb3f12f0122125be72b54ffc52b8c6d57cd985d01043d3d23d86048925ad95",
+      "after": "48fdef40798fd86f310635b0b7d2b8f068a801d98f6917ba1404d43258a6dfd0"
+    },
+    "REPORT_EVIDENCE/DEFECT_REGISTER.md": {
+      "before": "75565d5e6b8ec0ff8d840f8917d74c3bf91dc1ccf3b9a6713f3d620b11d74ed1",
+      "after": "ea2cf6b060787cad7b47eb03a4b9030ee5d2eeb35ce249d938395dddde7e488c"
+    },
+    "REPORT_EVIDENCE/README.md": {
+      "before": "d7fe10e309ba9486482b3db86aae36acde998a63c87c27ba8f95d48feb428a02",
+      "after": "826aadfc39c657f511cc8f823b123762bb2cfebbcd1450fff3734587917e33fc"
+    },
+    "UI_VERIFY/RUN_TARGETED_UI.cmd": {
+      "before": "afec0188d9c15d5d030059364cee9486d770421f5182358a298fe1470eae0064",
+      "after": "8ec7da239aa52b6d54d1df603b07092ecc12828adfa75afb3587bb1a8b4f4764"
+    },
+    "UI_VERIFY/audit_support.py": {
+      "before": "cf3376fc4b2fc861b05014fa3e6398f41c72a476fd774b208354937ee15cb659",
+      "after": "6693cf50d07613ba471f5936ab2f7953b01d271b30da9ddba6ef4902d4831c26"
+    },
+    "UI_VERIFY/targeted.py": {
+      "before": "5798aa8a14866ef464419dc09dbb6f5c693e330a12209b447e8a5c7697cd97ce",
+      "after": "b80d2755acd379a63fb5af62e70a18e5a044429487704a65e13ced3107b492dc"
+    },
+    "frontend/src/App.tsx": {
+      "before": "9a8948c668753c38e8065bfaebf3cf09e6b4576c039668297d03b0335a116aa5",
+      "after": "042b83039d5b940c4cc8322cbc28a9f4269e760515d49b16deac3722791d4f08"
+    },
+    "frontend/src/charts.tsx": {
+      "before": "952b0798f41e6bc2b9258487a8f1ceb30895f603beaae7074b76961945e9dea7",
+      "after": "a29cdc098993af604dbcb0f89ead46d1dff4c86fc25e8e6ad571338a9f384524"
+    },
+    "frontend/src/clinical.tsx": {
+      "before": "aff4c0aabe0e4b8af006cfcd58de745cc6fbf8004a9f5dcce89863557ecdf4de",
+      "after": "87832766803940103b7402d4ae46fdf811e44d64d9ef504726b79a3dd0430ba2"
+    },
+    "frontend/src/pages/Outpatients.tsx": {
+      "before": "27249d1934b0bdf92a9a32a23868c2f3ca13ba79db8cba5f5e0a2f13697c323a",
+      "after": "2b332a8d4b5b5b365ad3a800cf386e3ff83e48824e6ceb07b581324d864c2ffe"
+    },
+    "frontend/src/pages/Overview.tsx": {
+      "before": "1f0651d2b58520d693f66da69152f177844814089bb47c372022f71a100aef7b",
+      "after": "6c437b64ae00709a3ef25eaea5a949695d7b28293f0123cc57d59992643d0e52"
+    },
+    "frontend/src/pages/ShiftBoard.tsx": {
+      "before": "a4313e100042b0c6d82cd8882fcc50de14ebff6744541b67d73b125873daa030",
+      "after": "2f63e9cbd992bdd7f09f9ef72476fe2e9c0369887814e5fde6c4fa8da4947c62"
+    },
+    "frontend/src/pages/StaffSchedules.tsx": {
+      "before": "bb96adc3c6fde565628f1d56be04dc4a78b05a92ed389360f007b89fc811bc73",
+      "after": "361dc1e805b0d0f2e7fc1310beb04dd95df8c8ba0644da143b1ca6441063a0f1"
+    },
+    "frontend/src/schedule.tsx": {
+      "before": "9c587c67e30ce053404b4f10f4d0c19e286ad43bdca442dee0a77a5e9bafda3a",
+      "after": "35228cc06c5fe23dea0a398a25704931108f39fb7bd331e87c209fc4dc9a3f28"
+    },
+    "frontend/src/styles.css": {
+      "before": "4bcfa58fb6d93bca6d4d12f73f36c2833ac5e43c4a21868554fc2d1d809f122c",
+      "after": "af555ab0845e22fc80625cd059de355a2010eecf5357111e6950a205109494b7"
+    },
+    "frontend/src/ui.tsx": {
+      "before": "b1889fcb55287c6a1cb02dc988b7e1dd6b995f2984ae672b0985ef7c6756a375",
+      "after": "b3c9a84175016894d2b6457b372591ef15815e131658f573530c075ce3063daf"
+    },
+    "REPORT_EVIDENCE/CLOSURE_ACCEPTANCE.md": {
+      "before": null,
+      "after": "7da444d229fd37ab0ba67bbd059b7c5b4682964351afb19758786bcd355e099b"
+    },
+    "REPORT_EVIDENCE/CLOSURE_WARD_PROBE.py": {
+      "before": null,
+      "after": "2903d4315b2d337b82cccc2378e8c00976ab4d8323b6228d4a8ec4f1187fd9c1"
+    },
+    "REPORT_EVIDENCE/CLOSURE_CHANGELOG.md": {
+      "before": null,
+      "after": "c730dadab4587f4b5d3b1ca2e09b868cccf2b85a40eb41405f9b4fb22517677d"
+    },
+    "REPORT_EVIDENCE/CLOSURE_UTILITY_TESTS.py": {
+      "before": null,
+      "after": "1f2983085b1f857fc947e6186ec100c7cd495051f1871b18283b62ff33500049"
+    },
+    "REPORT_EVIDENCE/CLOSURE_CSS_FIXTURE.txt": {
+      "before": null,
+      "after": "9bda885b050ed421e14d4d82b7868e29d99e59bc4e5469909567d3e10682b023"
+    },
+    "REPORT_EVIDENCE/V099_RECOVERED_WINDOWS_ACCEPTANCE.md": {
+      "before": null,
+      "after": "b00ad5c3575cdf868efe35b899818d58b3af5383e1922f56b836c1d203d72dec"
+    },
+    "REPORT_EVIDENCE/CLOSURE_SOURCE_CHECKS.txt": {
+      "before": null,
+      "after": "538007e35732436600c747f28076565ef8e957997bb4795fa73a83a7842c645e"
+    },
+    "REPORT_EVIDENCE/CLOSURE_FOCUSED_API.txt": {
+      "before": null,
+      "after": "cc1ccda27790d3df1060a81ac2e7282d46c63b67c3bbb151f7db351cce1bd3a7"
+    },
+    "REPORT_EVIDENCE/DEMONSTRATION_CLOSURE.md": {
+      "before": null,
+      "after": "ca7f592a1ea5ef77a048d11b1e84c8ad9ce98706101c5b72a4aa640bdbeb20f9"
+    },
+    "REPORT_EVIDENCE/CLOSURE_CSS_FIXTURE.py": {
+      "before": null,
+      "after": "1097e07c32624430bdd48068e3668d78722fc9223a7fd7a4cb5792631d2ba210"
+    },
+    "REPORT_EVIDENCE/CLOSURE_VERIFIER_SELFTEST.txt": {
+      "before": null,
+      "after": "7d59cb62d8d01d046f2e716aecc03bd08f438463e2b895bfa09bb2fe8db7b94d"
+    }
+  },
+  "note": "Evidence manifest excludes itself from its listed replacements; outer patch manifest includes it."
+}

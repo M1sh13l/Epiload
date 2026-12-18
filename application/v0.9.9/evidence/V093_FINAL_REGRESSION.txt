@@ -1,0 +1,44 @@
+........................................................................ [ 67%]
+......F...........F................                                      [100%]
+=================================== FAILURES ===================================
+_______________________ test_assignments_by_charge_nurse _______________________
+tests/test_v06.py:32: in test_assignments_by_charge_nurse
+    r = api.req("POST", "/assignments", "jed06-charge-nurse", {"plan": {pid: me}})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:45: in req
+    assert r.status_code == status, f"{method} {path} as {who}: expected {status}, got {r.status_code}: {r.text}"
+E   AssertionError: POST /assignments as jed06-charge-nurse: expected 200, got 422: {"detail":"Patients can only be assigned to nurses on the current shift"}
+E   assert 422 == 200
+E    +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+----------------------------- Captured stderr call -----------------------------
+2026-12-12 17:23:20,045 INFO httpx: HTTP Request: GET http://testserver/api/assignments "HTTP/1.1 200 OK"
+2026-12-12 17:23:20,110 INFO httpx: HTTP Request: GET http://testserver/api/assignments "HTTP/1.1 200 OK"
+2026-12-12 17:23:20,113 INFO httpx: HTTP Request: POST http://testserver/api/assignments/suggest "HTTP/1.1 403 Forbidden"
+2026-12-12 17:23:20,169 INFO httpx: HTTP Request: POST http://testserver/api/assignments/suggest "HTTP/1.1 200 OK"
+2026-12-12 17:23:20,174 INFO httpx: HTTP Request: POST http://testserver/api/assignments "HTTP/1.1 422 Unprocessable Entity"
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/assignments "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/assignments "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/assignments/suggest "HTTP/1.1 403 Forbidden"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/assignments/suggest "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/assignments "HTTP/1.1 422 Unprocessable Entity"
+_______________ test_patient_list_all_and_transferred_out_record _______________
+tests/test_v07.py:93: in test_patient_list_all_and_transferred_out_record
+    assert {p["status"] for p in allp["patients"]} >= {"admitted", "waiting"}
+E   AssertionError: assert {'discharged', 'waiting'} >= {'admitted', 'waiting'}
+E     
+E     Extra items in the right set:
+E     'admitted'
+----------------------------- Captured stderr call -----------------------------
+2026-12-12 17:23:21,530 INFO httpx: HTTP Request: GET http://testserver/api/patients?status=all&include_census=true&limit=1000 "HTTP/1.1 200 OK"
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/patients?status=all&include_census=true&limit=1000 "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/test_v06.py::test_assignments_by_charge_nurse - AssertionError: POST /assignments as jed06-charge-nurse: expected 200, got 422: {"detail":"Patients can only be assigned to nurses on the current shift"}
+assert 422 == 200
+ +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+FAILED tests/test_v07.py::test_patient_list_all_and_transferred_out_record - AssertionError: assert {'discharged', 'waiting'} >= {'admitted', 'waiting'}
+  
+  Extra items in the right set:
+  'admitted'
+2 failed, 105 passed in 64.79s (0:01:04)

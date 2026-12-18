@@ -1,0 +1,46 @@
+{
+  "general": {
+    "80": {
+      "model": "logistic",
+      "watch": 0.48000000000000004,
+      "notify": 0.5892000000000001
+    },
+    "90": {
+      "model": "hist_gradient",
+      "watch": 0.06,
+      "notify": 0.25739999999999996
+    },
+    "95": {
+      "model": "logistic",
+      "watch": 0.5,
+      "notify": 0.8500000000000001
+    },
+    "100": {
+      "model": "logistic",
+      "watch": 0.36000000000000004,
+      "notify": 0.8208
+    }
+  },
+  "icu": {
+    "80": {
+      "model": "hist_gradient",
+      "watch": 0.28,
+      "notify": 0.4096
+    },
+    "90": {
+      "model": "hist_gradient",
+      "watch": 0.22,
+      "notify": 0.2746
+    },
+    "95": {
+      "model": "hist_gradient",
+      "watch": 0.13999999999999999,
+      "notify": 0.38939999999999997
+    },
+    "100": {
+      "model": "logistic",
+      "watch": 0.46,
+      "notify": 0.6706000000000001
+    }
+  }
+}

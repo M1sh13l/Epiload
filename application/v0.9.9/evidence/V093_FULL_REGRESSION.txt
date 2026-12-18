@@ -1,0 +1,24 @@
+........................................................................ [ 67%]
+...F.....F.........................                                      [100%]
+=================================== FAILURES ===================================
+__________________ test_roster_is_balanced_and_shows_staffing __________________
+tests/test_v05.py:84: in test_roster_is_balanced_and_shows_staffing
+    raise AssertionError(f"D after N on {day}")
+E   AssertionError: D after N on 2026-12-13
+----------------------------- Captured stderr call -----------------------------
+2026-12-12 17:20:35,932 INFO httpx: HTTP Request: GET http://testserver/api/schedule/unit "HTTP/1.1 200 OK"
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/schedule/unit "HTTP/1.1 200 OK"
+_________________________ test_outpatient_clinic_flow __________________________
+tests/test_v06.py:77: in test_outpatient_clinic_flow
+    a = next(x for x in o["appointments"] if x["status"] == "booked")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   StopIteration
+----------------------------- Captured stderr call -----------------------------
+2026-12-12 17:20:36,963 INFO httpx: HTTP Request: GET http://testserver/api/outpatients "HTTP/1.1 200 OK"
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/outpatients "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/test_v05.py::test_roster_is_balanced_and_shows_staffing - AssertionError: D after N on 2026-12-13
+FAILED tests/test_v06.py::test_outpatient_clinic_flow - StopIteration
+2 failed, 105 passed in 57.76s

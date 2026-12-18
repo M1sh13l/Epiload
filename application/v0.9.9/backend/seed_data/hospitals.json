@@ -1,0 +1,29 @@
+{
+  "_readme": "Hospital registry used to seed EpiLoad Platform. Hospital NAMES are real public Jeddah facilities. ALL operational values (beds modeled, staffing, equipment, ambulances, specialties, occupancy, patients) are SIMULATED and do not describe the real hospitals. 'published_beds' is the public historical figure with its source, shown for context only. Original research IDs JED02-JED05 keep their E002 synthetic profiles unchanged. Research 'Hospital A' (JED01, fictional) is retired; its E002 occupancy-rate trajectory is reused (rates, not counts) for JED06 so the network keeps one hospital under acute ICU pressure.",
+  "travel_time_model": {
+    "formula": "minutes = 4.99 + 2.315 * great_circle_km",
+    "fit": "Least-squares on the 20 E002 scenario routes between JED01-JED05 from the Model 3 dataset; mean absolute residual 0.02 min (the research routes follow this formula).",
+    "use": "Original JED02-JED05 pairs keep their E002 minutes; any pair involving a newly added hospital uses the formula. All values are estimates, not live traffic."
+  },
+  "hospitals": [
+    {"id": "JED02", "name": "Al Thaghr General Hospital", "short": "Al Thaghr", "profile": "E002:JED02", "lat": 21.439907, "lon": 39.302161, "location_quality": "public_approximate (research dataset)", "published_beds": 100, "published_year": 2022, "source": "https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2022-05-24-003.aspx"},
+    {"id": "JED03", "name": "East Jeddah Hospital", "short": "East Jeddah", "profile": "E002:JED03", "lat": 21.5086293, "lon": 39.2420915, "location_quality": "public_approximate (research dataset)", "published_beds": 300, "published_year": 2020, "source": "https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2020-06-26-001.aspx"},
+    {"id": "JED04", "name": "King Fahd Hospital", "short": "King Fahd", "profile": "E002:JED04", "lat": 21.543366, "lon": 39.166668, "location_quality": "public_approximate (research dataset)", "published_beds": 707, "published_year": 2018, "source": "https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2018-02-06-004.aspx"},
+    {"id": "JED05", "name": "King Abdullah Medical Complex", "short": "KAMC (MOH)", "profile": "E002:JED05", "lat": 21.7679891, "lon": 39.1008397, "location_quality": "public_approximate (research dataset)", "published_beds": 500, "published_year": 2016, "source": "https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2016-03-28-001.aspx"},
+    {"id": "JED06", "name": "King Abdulaziz University Hospital", "short": "KAUH", "profile": "scaled:JED01",
+     "general_physical": 300, "icu_physical": 40, "ventilators": 16, "ventilators_operational": 16, "isolation_beds": 8, "ambulances": 5,
+     "specialties": ["general_medicine", "general_surgery", "respiratory", "critical_care", "cardiology", "neurology", "trauma"],
+     "lat": 21.4935, "lon": 39.2450, "location_quality": "district-level approximation (King Abdulaziz University campus)", "published_beds": 1000, "published_year": null,
+     "source": "https://shifaa.kau.edu.sa/kauh/website/about-us-en.html"},
+    {"id": "JED07", "name": "King Faisal Specialist Hospital & Research Centre - Jeddah", "short": "KFSH&RC-J", "profile": "scaled:JED03",
+     "general_physical": 340, "icu_physical": 55, "ventilators": 28, "ventilators_operational": 27, "isolation_beds": 12, "ambulances": 4,
+     "specialties": ["general_medicine", "general_surgery", "respiratory", "critical_care", "cardiology", "neurology"],
+     "lat": 21.5680, "lon": 39.1530, "location_quality": "district-level approximation (Ar Rawdah, Prince Sultan Rd)", "published_beds": 537, "published_year": 2024,
+     "source": "https://www.kfshrc.edu.sa/news/2024/10/kfshrc-with-its-three-hospitals-and-a-virtual-care-centre"},
+    {"id": "JED08", "name": "King Abdulaziz Medical City - Jeddah (National Guard)", "short": "KAMC-NG", "profile": "scaled:JED05",
+     "general_physical": 450, "icu_physical": 70, "ventilators": 40, "ventilators_operational": 38, "isolation_beds": 16, "ambulances": 6,
+     "specialties": ["general_medicine", "general_surgery", "respiratory", "critical_care", "cardiology", "neurology", "trauma"],
+     "lat": 21.42224, "lon": 39.36277, "location_quality": "decoded from public Plus Code C9C7+V4R Jeddah", "published_beds": 751, "published_year": null,
+     "source": "https://mngha.med.sa/english/medicalcities/jeddah/"}
+  ]
+}

@@ -1,0 +1,60 @@
+2026-12-15 07:20:31,259 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2026-12-15 07:20:31,259 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+2026-12-15 07:20:31,267 INFO alembic.runtime.migration: Running upgrade  -> 0001, initial schema
+2026-12-15 07:20:31,303 INFO alembic.runtime.migration: Running upgrade 0001 -> 0002, clinical charting
+2026-12-15 07:20:31,332 INFO alembic.runtime.migration: Running upgrade 0002 -> 0003, staff profiles and scheduling
+2026-12-15 07:20:31,357 INFO alembic.runtime.migration: Running upgrade 0003 -> 0004, patient obstetric profile, notes, care messages
+2026-12-15 07:20:31,378 INFO alembic.runtime.migration: Running upgrade 0004 -> 0005, positions attending care plans appointments
+2026-12-15 07:20:31,392 INFO alembic.runtime.migration: Running upgrade 0005 -> 0006, progress note format
+2026-12-15 07:20:31,395 INFO alembic.runtime.migration: Running upgrade 0006 -> 0007, transfer module
+2026-12-15 07:20:31,422 INFO alembic.runtime.migration: Running upgrade 0007 -> 0008, Separate ED simulation observations, without changing inpatient inventory.
+2026-12-15 07:20:31,426 INFO alembic.runtime.migration: Running upgrade 0008 -> 0009, Patient-level ED encounters, events and daily reconciliation.
+Revision ID: 0009
+Revises: 0008
+2026-12-15 07:20:31,433 INFO alembic.runtime.migration: Running upgrade 0009 -> 0010, Track server-side inactivity; revoke legacy sessions on upgrade.
+2026-12-15 07:20:31,641 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2026-12-15 07:20:31,641 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+2026-12-15 07:20:31,645 INFO alembic.runtime.migration: Running upgrade 0010 -> 0011, Explicit transport employee assignment; legacy trips require dispatcher confirmation.
+PASS migration 0010 -> 0011 preserves legacy trip, no invented crew assignment
+2026-12-15 07:20:31,842 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:20:32,026 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:20:32,276 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:20:32,471 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:20:32,694 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:20:32,727 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+2026-12-15 07:20:32,743 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+2026-12-15 07:20:32,757 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+2026-12-15 07:20:32,846 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+2026-12-15 07:20:32,858 INFO httpx: HTTP Request: POST http://testserver/api/transfers/SYN-T1/action "HTTP/1.1 403 Forbidden"
+2026-12-15 07:20:32,873 INFO httpx: HTTP Request: POST http://testserver/api/transfers/SYN-T1/action "HTTP/1.1 422 Unprocessable Entity"
+2026-12-15 07:20:32,886 INFO httpx: HTTP Request: POST http://testserver/api/transfers/SYN-T1/action "HTTP/1.1 422 Unprocessable Entity"
+2026-12-15 07:20:32,903 INFO httpx: HTTP Request: POST http://testserver/api/transfers/SYN-T1/action "HTTP/1.1 422 Unprocessable Entity"
+2026-12-15 07:20:32,932 INFO httpx: HTTP Request: POST http://testserver/api/transfers/SYN-T1/action "HTTP/1.1 200 OK"
+2026-12-15 07:20:32,994 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+2026-12-15 07:20:33,010 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+2026-12-15 07:20:33,038 INFO httpx: HTTP Request: GET http://testserver/api/transfers "HTTP/1.1 200 OK"
+2026-12-15 07:20:33,058 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+2026-12-15 07:20:33,072 INFO httpx: HTTP Request: POST http://testserver/api/transfers/SYN-T1/action "HTTP/1.1 403 Forbidden"
+2026-12-15 07:20:33,100 INFO httpx: HTTP Request: POST http://testserver/api/transfers/SYN-T1/action "HTTP/1.1 403 Forbidden"
+2026-12-15 07:20:33,134 INFO httpx: HTTP Request: POST http://testserver/api/transfers/SYN-T1/action "HTTP/1.1 403 Forbidden"
+2026-12-15 07:20:33,187 INFO httpx: HTTP Request: POST http://testserver/api/transfers/SYN-T1/action "HTTP/1.1 200 OK"
+2026-12-15 07:20:33,204 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+2026-12-15 07:20:33,262 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+2026-12-15 07:20:33,276 INFO httpx: HTTP Request: POST http://testserver/api/transfers/SYN-T1/action "HTTP/1.1 403 Forbidden"
+2026-12-15 07:20:33,291 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 401 Unauthorized"
+2026-12-15 07:20:33,343 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+2026-12-15 07:20:33,375 INFO httpx: HTTP Request: POST http://testserver/api/transfers/SYN-T1/action "HTTP/1.1 409 Conflict"
+2026-12-15 07:20:33,424 INFO httpx: HTTP Request: POST http://testserver/api/transfers/SYN-T1/action "HTTP/1.1 200 OK"
+2026-12-15 07:20:33,464 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+2026-12-15 07:20:33,485 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+PASS actual login, legacy fail-closed, selection ambiguity, wrong role/hospital, same-hospital object denial, queue/list/fleet privacy, reassignment and deactivation, blocked departure and unchanged reservation, audit events
+2026-12-15 07:20:33,506 INFO httpx: HTTP Request: GET http://testserver/api/patients/SYN-P1/transfer-review "HTTP/1.1 403 Forbidden"
+2026-12-15 07:20:33,516 INFO httpx: HTTP Request: POST http://testserver/api/patients/SYN-P1/transfer-review "HTTP/1.1 403 Forbidden"
+2026-12-15 07:20:33,529 INFO httpx: HTTP Request: POST http://testserver/api/patients/SYN-P1/transfer-review/decision "HTTP/1.1 403 Forbidden"
+2026-12-15 07:20:33,545 INFO httpx: HTTP Request: POST http://testserver/api/patients/SYN-P1/transfer-review/cancel "HTTP/1.1 403 Forbidden"
+2026-12-15 07:20:33,570 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+PASS cross-unit physician review reads, writes and referral queue denied
+2026-12-15 07:20:33,573 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2026-12-15 07:20:33,573 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+2026-12-15 07:20:33,580 INFO alembic.runtime.migration: Running downgrade 0011 -> 0010, Explicit transport employee assignment; legacy trips require dispatcher confirmation.
+PASS migration rollback 0011 -> 0010 preserves trip and transfer; assignment table intentionally removed

@@ -1,0 +1,6 @@
+hospital_id,hospital_label,hospital_name,city,country,identity_type,published_historical_beds,published_year,published_scope,latitude,longitude,location_type
+JED01,A,Hospital A — EpiLoad,Jeddah,Saudi Arabia,fictional,,,not_applicable,21.58,39.21,fictional_reference_anchor
+JED02,B,Al Thaghr General Hospital,Jeddah,Saudi Arabia,real_public_reference,100,2022,reported_hospital_total,21.439907,39.302161,public_approximate
+JED03,C,East Jeddah Hospital,Jeddah,Saudi Arabia,real_public_reference,300,2020,reported_hospital_total,21.5086293,39.2420915,public_approximate
+JED04,D,King Fahd Hospital,Jeddah,Saudi Arabia,real_public_reference,707,2018,reported_hospital_total,21.543366,39.166668,public_approximate
+JED05,E,King Abdullah Medical Complex,Jeddah,Saudi Arabia,real_public_reference,500,2016,specialist_hospital_only,21.7679891,39.1008397,public_approximate

@@ -1,0 +1,5 @@
+backend/.venv/
+backend/runtime/
+**/__pycache__/
+frontend/node_modules/
+*.sqlite3*

@@ -1,0 +1,9 @@
+v22.16.0
+10.9.2
+272 http fetch GET https://registry.npmjs.org/rollup/-/rollup-4.69.2.tgz attempt 1 failed with EAI_AGAIN
+273 http fetch GET https://registry.npmjs.org/react-router/-/react-router-7.18.7.tgz attempt 1 failed with EAI_AGAIN
+274 http fetch GET https://registry.npmjs.org/react-router-dom/-/react-router-dom-7.18.7.tgz attempt 1 failed with EAI_AGAIN
+275 http fetch GET https://registry.npmjs.org/react-refresh/-/react-refresh-0.18.0.tgz attempt 1 failed with EAI_AGAIN
+276 http fetch GET https://registry.npmjs.org/react/-/react-19.3.1.tgz attempt 1 failed with EAI_AGAIN
+277 http fetch GET https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz attempt 1 failed with EAI_AGAIN
+/usr/bin/chromium

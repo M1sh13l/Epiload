@@ -1,0 +1,7 @@
+{
+  "target": "frontend/src/styles.css",
+  "before": "af555ab0845e22fc80625cd059de355a2010eecf5357111e6950a205109494b7",
+  "after": "207110ecb64d0078fe4905c7d417b4fe4768fd7902349e569cfad8162779e589",
+  "baseline": "v0.9.9 with closure patch",
+  "scope": "two CSS declarations only"
+}

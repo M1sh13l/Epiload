@@ -1,0 +1,31 @@
+{
+  "n": 10207,
+  "high_n": 1734,
+  "l1_n": 139,
+  "accuracy": 0.4551778191437249,
+  "macro_f1": 0.3045575622529275,
+  "high_recall": 0.8592848904267589,
+  "high_recall_ci": [
+    0.8421227677880804,
+    0.8748586309901146
+  ],
+  "l1_capture": 0.841726618705036,
+  "l1_capture_ci": [
+    0.7719787349681287,
+    0.8930942822379727
+  ],
+  "high_precision": 0.3003426728482161,
+  "alert_rate": 0.48603899284804547,
+  "undertriage_high": 0.14071510957324107,
+  "undertriage_any": 0.101792887234251,
+  "overtriage_any": 0.4430292936220241,
+  "ap": 0.49276806915590166,
+  "auc": 0.8131143488421257,
+  "brier": 0.11132303897241719,
+  "threshold": 0.10883799825406225,
+  "elapsed_batch_seconds": 1.9140584420001687,
+  "majority_baseline": 0.5231703732732439,
+  "multiclass_log_loss": 0.9515000712956542,
+  "meets_targets": false,
+  "scope": "ML only; clinical observations unavailable"
+}

@@ -1,0 +1,13 @@
+Executed targeted backend regression (SQLite, synthetic data):
+Final code: 52 passed, 1 test failed due to invalid test fixture status cleaning (database uses out_of_service with unavailable_reason=cleaning).
+Corrected test fixture; isolated rerun exceeded execution time. Do not count it as passed.
+Prior run before defensive bed cap: 52 passed in 65.34s.
+Final full run summary:
+/opt/pyvenv/lib/python3.13/site-packages/sqlalchemy/engine/default.py:952: IntegrityError
+=========================== short test summary info ============================
+FAILED tests/test_selected_integration.py::test_cleaning_beds_are_not_eligible - sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) CHECK constraint failed: (status IN ('available','out_of_service') AND patient_id IS NULL) OR (status IN ('occupied','reserved') AND patient_id IS NOT NULL)
+[SQL: UPDATE bed SET status=? WHERE bed.id IN (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)]
+[parameters: ('cleaning', 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264)]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+1 failed, 52 passed in 63.00s (0:01:03)
+Frontend build: not completed; PostgreSQL not tested.

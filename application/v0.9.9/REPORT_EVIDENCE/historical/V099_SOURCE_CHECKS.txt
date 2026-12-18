@@ -1,0 +1,5 @@
+Python source compiled (syntax only): 71 files
+TypeScript parser exit 0
+Files parsed: [33m29[39m Syntax errors: [33m0[39m
+
+Not TypeScript type checking or production build.

@@ -1,0 +1,11 @@
+source_id,hospital_id,claim,publisher,publication_date,url,access_date,current_capacity_verified
+S01,JED02,Identity; 2022 services,Saudi Ministry of Health,2022-05-24,https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2022-05-24-003.aspx,2026-12-01,0
+S02,JED02,Historical total capacity 100,Al Madina,2022-05-25,https://www.al-madina.com/article/788669/,2026-12-01,0
+S03,JED03,Historical 300 beds; departments,Saudi Ministry of Health,2020-06-26,https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2020-06-26-001.aspx,2026-12-01,0
+S04,JED04,Historical total capacity 707,Saudi Ministry of Health,2018-02-06,https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2018-02-06-004.aspx,2026-12-01,0
+S05,JED05,Historical specialist hospital capacity 500,Saudi Ministry of Health,2016-03-28,https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2016-03-28-001.aspx,2026-12-01,0
+S06,JED02,Approximate coordinates,Yellow Pages Network,,https://www.yellowpages.net/phone-966-126205577-government-hospital-Jeddah-SA204118.html,2026-12-01,0
+S07,JED03,Approximate coordinates,Near Place,,https://sa.near-place.com/east-jeddah-general-hospital-king-abdullah-road-jeddah,2026-12-01,0
+S08,JED04,Approximate coordinates,Wikipedia,,https://en.wikipedia.org/wiki/King_Fahad_Hospital_Jeddah,2026-12-01,0
+S09,JED05,Approximate coordinates,Near Place,,https://sa.near-place.com/king-abdullah-medical-complex-jeddah-jeddah-northern-abhor-prince-nayef-street-jdt,2026-12-01,0
+S10,JED05,Cardiac center historical evidence,Saudi Ministry of Health,2019-03-26,https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2019-03-26-004.aspx,2026-12-01,0

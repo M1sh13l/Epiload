@@ -1,0 +1,12 @@
+rule,scan_records_with_rule
+color-contrast,3058
+heading-order,2043
+empty-table-header,1169
+select-name,652
+aria-allowed-role,617
+scrollable-region-focusable,533
+aria-dialog-name,129
+label,32
+aria-required-children,32
+landmark-one-main,18
+region,18

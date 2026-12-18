@@ -1,0 +1,5 @@
+PASS: online backup and two fixture accounts; source file hash unchanged
+PASS: all 15 persona route contract cases, admin and schedule allow/deny
+PASS: atomic checkpoint write/read
+PASS: export allowlist excludes checkpoint and database; valid ZIP
+4 utility checks passed. Not a Windows or actual browser execution.

@@ -1,0 +1,56 @@
+✓ login page
+✓ admin network overview + map
+✓ admin system page
+✓ admin users page
+✓ manager hospital overview
+✓ hospital isolation: manager sees only own hospital; other hospital's forecast is 403
+✓ Model 2 forecast chart
+✓ rooms & beds
+✓ staff roster
+✓ nurse shift board + record vitals (NEWS2)
+✓ medication dose given from MAR
+✓ nurse writes a DAR progress note
+✓ nurse messages the physician about the patient
+✓ nurse registers P-92a68d7eee and runs Model 1
+✓ Model 1 level applied automatically (routine safety screen)
+✓ physician starts a transfer review (nurse task created)
+✓ nurse completes the transfer reassessment
+✓ physician authorises transfer suitability
+✓ Model 3 ranking with explanations (no other-hospital capacity shown)
+✓ coordinator requests TR-468e0a2b7d to JED03
+✓ receiving physician clinically accepts
+✓ receiving bed manager confirms the bed (atomic reservation)
+✓ dispatcher assigns ambulance and crew
+✓ preparation tasks completed by nurse, resource officer and receiving bed manager
+✓ sending physician predeparture recheck
+✓ transport team confirms departure (all requirements met)
+✓ in-transit delay reported
+✓ receiving coordinator confirms identity, arrival and handover
+✓ ambulance return tracked separately
+✓ receiving bed board
+✓ receiving clinician discharges; resources released
+✓ coordinator home
+✓ nurse switches whole-unit view to ICU
+✓ nurse roster calendar
+✓ nurse requests a day off
+✓ on-call rota
+✓ nurse reserves an education day
+✓ nurse profile (sidebar)
+✓ head nurse approves the day-off request
+✓ head nurse unit roster
+✓ staff account activation request
+✓ director of nursing approves the new account
+✓ new nurse signs in with work e-mail
+✓ charge nurse assigns the shift's patients
+✓ nurse checks in a clinic patient
+✓ physician writes a care plan for nursing
+✓ physician rota and cross-cover
+✓ physician books a clinic appointment
+✓ regional alerts view
+✓ phone viewport
+✓ models page (admin only)
+{
+ "steps": 51,
+ "errors": []
+}
+PASS: 51 browser steps, no JavaScript errors

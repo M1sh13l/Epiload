@@ -1,0 +1,14 @@
+# Overlay for a PRIVATE synthetic evaluation deployment; HTTPS reverse proxy required.
+services:
+  app:
+    environment:
+      EPILOAD_HOSTED_DEMO: '1'
+      EPILOAD_HTTPS: '1'
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
+    restart: unless-stopped
+    volumes:
+      - appruntime:/app/backend/runtime
+  db:
+    restart: unless-stopped
+volumes:
+  appruntime:

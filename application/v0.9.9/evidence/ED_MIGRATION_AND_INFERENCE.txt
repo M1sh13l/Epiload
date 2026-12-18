@@ -1,0 +1,12 @@
+PASS: migration from 0007 to 0008; existing seven hospital rows retained.
+Inserted ED snapshots: 147
+Idempotent second call: 0
+JED02 staffed 18 occupied 15 waiting 0 days 7 peak 54.97
+JED03 staffed 45 occupied 32 waiting 0 days 7 peak 58.71
+JED04 staffed 120 occupied 103 waiting 0 days 7 peak 71.56
+JED05 staffed 80 occupied 80 waiting 1 days 7 peak 70.21
+JED06 staffed 45 occupied 44 waiting 0 days 7 peak 77.86
+JED07 staffed 50 occupied 29 waiting 0 days 7 peak 58.35
+JED08 staffed 70 occupied 65 waiting 0 days 7 peak 77.66
+PASS: SQLite foreign key check; 147 example observations; 49 forecast values; no actual hospital data.
+PASS: downgrade removes ED table only; existing hospital rows retained (ED history is deleted).

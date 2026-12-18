@@ -1,0 +1,2217 @@
+{
+  "provenance": "Actual stored outputs from separate v0.9.7 SQLite physician-persona test session; synthetic seed snapshot; not a new accuracy evaluation or live operational state. ED parity separately executed in backend regression.",
+  "forecasts": [
+    {
+      "hospital_id": "JED02",
+      "department": "general",
+      "computed_at": "2026-12-15 06:40:02.923408",
+      "status": "High pressure actual",
+      "input_last_day": "2026-12-15",
+      "result": {
+        "status": "High pressure actual",
+        "model_version": "ny_ensemble_ed_simulation_2026_12_07",
+        "date": "2026-12-15",
+        "peak": 90.65,
+        "max_daily": 85.2,
+        "score": null,
+        "score_type": "original_refined",
+        "daily_model": "ensemble_50_original_25_LGBM_MAE_25_LGBM_mean",
+        "peak_model": "ensemble_50_original_RF_50_LGBM_MAE",
+        "assumed_staffed": 70,
+        "daily": [
+          {
+            "day": "2026-12-16",
+            "rate": 85.2,
+            "estimated_occupied": 59.6,
+            "estimated_free": 10.4,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 79.62123835074343,
+                "upper_pct": 90.77689086170517
+              },
+              "0.95": {
+                "lower_pct": 71.2041608959545,
+                "upper_pct": 99.1939683164941
+              }
+            }
+          },
+          {
+            "day": "2026-12-17",
+            "rate": 82.15,
+            "estimated_occupied": 57.5,
+            "estimated_free": 12.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 75.14445036517748,
+                "upper_pct": 89.15600999426397
+              },
+              "0.95": {
+                "lower_pct": 65.75976285266287,
+                "upper_pct": 98.54069750677857
+              }
+            }
+          },
+          {
+            "day": "2026-12-18",
+            "rate": 80.07,
+            "estimated_occupied": 56.0,
+            "estimated_free": 14.0,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 72.4493084156875,
+                "upper_pct": 87.68629822991265
+              },
+              "0.95": {
+                "lower_pct": 61.21700880959075,
+                "upper_pct": 98.9185978360094
+              }
+            }
+          },
+          {
+            "day": "2026-12-19",
+            "rate": 77.0,
+            "estimated_occupied": 53.9,
+            "estimated_free": 16.1,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 68.9433501584162,
+                "upper_pct": 85.06012905540018
+              },
+              "0.95": {
+                "lower_pct": 57.10877886986924,
+                "upper_pct": 96.89470034394714
+              }
+            }
+          },
+          {
+            "day": "2026-12-20",
+            "rate": 77.77,
+            "estimated_occupied": 54.4,
+            "estimated_free": 15.6,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 69.37588304362458,
+                "upper_pct": 86.16178085492118
+              },
+              "0.95": {
+                "lower_pct": 57.284972723889986,
+                "upper_pct": 98.25269117465578
+              }
+            }
+          },
+          {
+            "day": "2026-12-21",
+            "rate": 78.8,
+            "estimated_occupied": 55.2,
+            "estimated_free": 14.8,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 70.32182101049426,
+                "upper_pct": 87.2688669529683
+              },
+              "0.95": {
+                "lower_pct": 58.347958820423884,
+                "upper_pct": 99.24272914303867
+              }
+            }
+          },
+          {
+            "day": "2026-12-22",
+            "rate": 78.5,
+            "estimated_occupied": 55.0,
+            "estimated_free": 15.0,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 69.91993152001754,
+                "upper_pct": 87.08378093299555
+              },
+              "0.95": {
+                "lower_pct": 56.65896738070126,
+                "upper_pct": 100.34474507231184
+              }
+            }
+          }
+        ],
+        "provisional": true,
+        "admissions_forecast": null,
+        "discharges_forecast": null,
+        "scope": "acute-care proxy (not verified non-ICU)",
+        "limitations": [
+          "Expected daily snapshots, not within-day peaks.",
+          "Actual staffed capacity and bed readiness must be verified.",
+          "Missing admissions or discharges are null, not zero.",
+          "Direct census forecasts cannot establish unconstrained unmet demand.",
+          "Local baselines are fallback estimates; do not treat as validated all-cause predictions.",
+          "The latest date is an end-of-day snapshot; no intraday admission forecast.",
+          "External forecasts must be verified by the integration owner.",
+          "Dedicated peak estimates, if supplied, are separate from daily curve maxima.",
+          "No Saudi holiday/outbreak effect has been learned by this fallback.",
+          "Empirical intervals calibrated on August 2026; marginal per-day coverage, not guaranteed on new hospitals or during outbreaks.",
+          "Counts assume current staffed capacity remains constant; do not treat predicted available beds as live inventory.",
+          "Warning policy uses original frozen forecast features, not the newly blended forecasts.",
+          "Dedicated peak and daily maximum are separate estimates.",
+          "Acute-care source is not a separately verified non-ICU ward target."
+        ],
+        "training_source": "NYSDOH adult staffed bed capacity",
+        "input_sources": [
+          "live",
+          "synthetic_seed"
+        ]
+      }
+    },
+    {
+      "hospital_id": "JED02",
+      "department": "icu",
+      "computed_at": "2026-12-15 06:40:03.266201",
+      "status": "Warning",
+      "input_last_day": "2026-12-15",
+      "result": {
+        "status": "Warning",
+        "model_version": "ny_ensemble_ed_simulation_2026_12_07",
+        "date": "2026-12-15",
+        "peak": 86.92,
+        "max_daily": 72.23,
+        "score": 0.5062,
+        "score_type": "original_refined",
+        "daily_model": "ensemble_50_original_25_LGBM_MAE_25_LGBM_mean",
+        "peak_model": "ensemble_50_original_RF_50_LGBM_MAE",
+        "assumed_staffed": 12,
+        "daily": [
+          {
+            "day": "2026-12-16",
+            "rate": 71.16,
+            "estimated_occupied": 8.5,
+            "estimated_free": 3.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 58.488838689165476,
+                "upper_pct": 83.83049398302248
+              },
+              "0.95": {
+                "lower_pct": 46.262444585390455,
+                "upper_pct": 96.0568880867975
+              }
+            }
+          },
+          {
+            "day": "2026-12-17",
+            "rate": 72.23,
+            "estimated_occupied": 8.7,
+            "estimated_free": 3.3,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 57.69226396530827,
+                "upper_pct": 86.77486144907276
+              },
+              "0.95": {
+                "lower_pct": 43.58828593278734,
+                "upper_pct": 100.87883948159369
+              }
+            }
+          },
+          {
+            "day": "2026-12-18",
+            "rate": 71.01,
+            "estimated_occupied": 8.5,
+            "estimated_free": 3.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 55.2907496579312,
+                "upper_pct": 86.72327435003638
+              },
+              "0.95": {
+                "lower_pct": 40.46732610879236,
+                "upper_pct": 101.54669789917521
+              }
+            }
+          },
+          {
+            "day": "2026-12-19",
+            "rate": 69.22,
+            "estimated_occupied": 8.3,
+            "estimated_free": 3.7,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 52.96949505387809,
+                "upper_pct": 85.46537439589011
+              },
+              "0.95": {
+                "lower_pct": 37.337590860915306,
+                "upper_pct": 101.0972785888529
+              }
+            }
+          },
+          {
+            "day": "2026-12-20",
+            "rate": 70.06,
+            "estimated_occupied": 8.4,
+            "estimated_free": 3.6,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 53.612502283920165,
+                "upper_pct": 86.49910642545431
+              },
+              "0.95": {
+                "lower_pct": 36.623555873708625,
+                "upper_pct": 103.48805283566585
+              }
+            }
+          },
+          {
+            "day": "2026-12-21",
+            "rate": 70.56,
+            "estimated_occupied": 8.5,
+            "estimated_free": 3.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 54.019860634401766,
+                "upper_pct": 87.09711353942407
+              },
+              "0.95": {
+                "lower_pct": 36.291407439114806,
+                "upper_pct": 104.82556673471103
+              }
+            }
+          },
+          {
+            "day": "2026-12-22",
+            "rate": 70.96,
+            "estimated_occupied": 8.5,
+            "estimated_free": 3.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 54.274083685375516,
+                "upper_pct": 87.6383945930014
+              },
+              "0.95": {
+                "lower_pct": 36.98188384570081,
+                "upper_pct": 104.9305944326761
+              }
+            }
+          }
+        ],
+        "provisional": true,
+        "admissions_forecast": null,
+        "discharges_forecast": null,
+        "scope": "ICU",
+        "limitations": [
+          "Expected daily snapshots, not within-day peaks.",
+          "Actual staffed capacity and bed readiness must be verified.",
+          "Missing admissions or discharges are null, not zero.",
+          "Direct census forecasts cannot establish unconstrained unmet demand.",
+          "Local baselines are fallback estimates; do not treat as validated all-cause predictions.",
+          "The latest date is an end-of-day snapshot; no intraday admission forecast.",
+          "External forecasts must be verified by the integration owner.",
+          "Dedicated peak estimates, if supplied, are separate from daily curve maxima.",
+          "No Saudi holiday/outbreak effect has been learned by this fallback.",
+          "Empirical intervals calibrated on August 2026; marginal per-day coverage, not guaranteed on new hospitals or during outbreaks.",
+          "Counts assume current staffed capacity remains constant; do not treat predicted available beds as live inventory.",
+          "Warning policy uses original frozen forecast features, not the newly blended forecasts.",
+          "Dedicated peak and daily maximum are separate estimates.",
+          "Acute-care source is not a separately verified non-ICU ward target."
+        ],
+        "training_source": "NYSDOH adult staffed bed capacity",
+        "input_sources": [
+          "live",
+          "synthetic_seed"
+        ]
+      }
+    },
+    {
+      "hospital_id": "JED03",
+      "department": "general",
+      "computed_at": "2026-12-15 06:40:03.330964",
+      "status": "Warning",
+      "input_last_day": "2026-12-15",
+      "result": {
+        "status": "Warning",
+        "model_version": "ny_ensemble_ed_simulation_2026_12_07",
+        "date": "2026-12-15",
+        "peak": 90.85,
+        "max_daily": 83.99,
+        "score": 0.3809,
+        "score_type": "original_refined",
+        "daily_model": "ensemble_50_original_25_LGBM_MAE_25_LGBM_mean",
+        "peak_model": "ensemble_50_original_RF_50_LGBM_MAE",
+        "assumed_staffed": 175,
+        "daily": [
+          {
+            "day": "2026-12-16",
+            "rate": 83.99,
+            "estimated_occupied": 147.0,
+            "estimated_free": 28.0,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 78.41673529050786,
+                "upper_pct": 89.5723878014696
+              },
+              "0.95": {
+                "lower_pct": 69.99965783571893,
+                "upper_pct": 97.98946525625853
+              }
+            }
+          },
+          {
+            "day": "2026-12-17",
+            "rate": 82.88,
+            "estimated_occupied": 145.0,
+            "estimated_free": 30.0,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 75.87454092852045,
+                "upper_pct": 89.88610055760694
+              },
+              "0.95": {
+                "lower_pct": 66.48985341600584,
+                "upper_pct": 99.27078807012154
+              }
+            }
+          },
+          {
+            "day": "2026-12-18",
+            "rate": 82.41,
+            "estimated_occupied": 144.2,
+            "estimated_free": 30.8,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 74.7959781333489,
+                "upper_pct": 90.03296794757405
+              },
+              "0.95": {
+                "lower_pct": 63.56367852725215,
+                "upper_pct": 101.2652675536708
+              }
+            }
+          },
+          {
+            "day": "2026-12-19",
+            "rate": 83.09,
+            "estimated_occupied": 145.4,
+            "estimated_free": 29.6,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 75.02755416070246,
+                "upper_pct": 91.14433305768645
+              },
+              "0.95": {
+                "lower_pct": 63.19298287215551,
+                "upper_pct": 102.9789043462334
+              }
+            }
+          },
+          {
+            "day": "2026-12-20",
+            "rate": 82.33,
+            "estimated_occupied": 144.1,
+            "estimated_free": 30.9,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 73.94036633284014,
+                "upper_pct": 90.7262641441367
+              },
+              "0.95": {
+                "lower_pct": 61.84945601310553,
+                "upper_pct": 102.81717446387131
+              }
+            }
+          },
+          {
+            "day": "2026-12-21",
+            "rate": 83.26,
+            "estimated_occupied": 145.7,
+            "estimated_free": 29.3,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 74.79092553051471,
+                "upper_pct": 91.73797147298875
+              },
+              "0.95": {
+                "lower_pct": 62.817063340444335,
+                "upper_pct": 103.71183366305912
+              }
+            }
+          },
+          {
+            "day": "2026-12-22",
+            "rate": 82.62,
+            "estimated_occupied": 144.6,
+            "estimated_free": 30.4,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 74.03731595531738,
+                "upper_pct": 91.20116536829539
+              },
+              "0.95": {
+                "lower_pct": 60.7763518160011,
+                "upper_pct": 104.46212950761168
+              }
+            }
+          }
+        ],
+        "provisional": true,
+        "admissions_forecast": null,
+        "discharges_forecast": null,
+        "scope": "acute-care proxy (not verified non-ICU)",
+        "limitations": [
+          "Expected daily snapshots, not within-day peaks.",
+          "Actual staffed capacity and bed readiness must be verified.",
+          "Missing admissions or discharges are null, not zero.",
+          "Direct census forecasts cannot establish unconstrained unmet demand.",
+          "Local baselines are fallback estimates; do not treat as validated all-cause predictions.",
+          "The latest date is an end-of-day snapshot; no intraday admission forecast.",
+          "External forecasts must be verified by the integration owner.",
+          "Dedicated peak estimates, if supplied, are separate from daily curve maxima.",
+          "No Saudi holiday/outbreak effect has been learned by this fallback.",
+          "Empirical intervals calibrated on August 2026; marginal per-day coverage, not guaranteed on new hospitals or during outbreaks.",
+          "Counts assume current staffed capacity remains constant; do not treat predicted available beds as live inventory.",
+          "Warning policy uses original frozen forecast features, not the newly blended forecasts.",
+          "Dedicated peak and daily maximum are separate estimates.",
+          "Acute-care source is not a separately verified non-ICU ward target."
+        ],
+        "training_source": "NYSDOH adult staffed bed capacity",
+        "input_sources": [
+          "live",
+          "synthetic_seed"
+        ]
+      }
+    },
+    {
+      "hospital_id": "JED03",
+      "department": "icu",
+      "computed_at": "2026-12-15 06:40:03.436958",
+      "status": "Warning",
+      "input_last_day": "2026-12-15",
+      "result": {
+        "status": "Warning",
+        "model_version": "ny_ensemble_ed_simulation_2026_12_07",
+        "date": "2026-12-15",
+        "peak": 89.86,
+        "max_daily": 80.48,
+        "score": 0.5201,
+        "score_type": "original_refined",
+        "daily_model": "ensemble_50_original_25_LGBM_MAE_25_LGBM_mean",
+        "peak_model": "ensemble_50_original_RF_50_LGBM_MAE",
+        "assumed_staffed": 34,
+        "daily": [
+          {
+            "day": "2026-12-16",
+            "rate": 80.48,
+            "estimated_occupied": 27.4,
+            "estimated_free": 6.6,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 67.8105225703446,
+                "upper_pct": 93.1521778642016
+              },
+              "0.95": {
+                "lower_pct": 55.58412846656958,
+                "upper_pct": 105.37857196797663
+              }
+            }
+          },
+          {
+            "day": "2026-12-17",
+            "rate": 79.05,
+            "estimated_occupied": 26.9,
+            "estimated_free": 7.1,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 64.51228939348916,
+                "upper_pct": 93.59488687725364
+              },
+              "0.95": {
+                "lower_pct": 50.40831136096823,
+                "upper_pct": 107.69886490977457
+              }
+            }
+          },
+          {
+            "day": "2026-12-18",
+            "rate": 78.19,
+            "estimated_occupied": 26.6,
+            "estimated_free": 7.4,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 62.47370747541085,
+                "upper_pct": 93.90623216751602
+              },
+              "0.95": {
+                "lower_pct": 47.65028392627201,
+                "upper_pct": 108.72965571665486
+              }
+            }
+          },
+          {
+            "day": "2026-12-19",
+            "rate": 77.69,
+            "estimated_occupied": 26.4,
+            "estimated_free": 7.6,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 61.441355464977846,
+                "upper_pct": 93.93723480698986
+              },
+              "0.95": {
+                "lower_pct": 45.80945127201506,
+                "upper_pct": 109.56913899995266
+              }
+            }
+          },
+          {
+            "day": "2026-12-20",
+            "rate": 77.17,
+            "estimated_occupied": 26.2,
+            "estimated_free": 7.8,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 60.731189373841275,
+                "upper_pct": 93.61779351537542
+              },
+              "0.95": {
+                "lower_pct": 43.742242963629735,
+                "upper_pct": 110.60673992558696
+              }
+            }
+          },
+          {
+            "day": "2026-12-21",
+            "rate": 77.82,
+            "estimated_occupied": 26.5,
+            "estimated_free": 7.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 61.279215269369814,
+                "upper_pct": 94.35646817439212
+              },
+              "0.95": {
+                "lower_pct": 43.550762074082854,
+                "upper_pct": 112.08492136967908
+              }
+            }
+          },
+          {
+            "day": "2026-12-22",
+            "rate": 78.51,
+            "estimated_occupied": 26.7,
+            "estimated_free": 7.3,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 61.83109543089205,
+                "upper_pct": 95.19540633851793
+              },
+              "0.95": {
+                "lower_pct": 44.53889559121734,
+                "upper_pct": 112.48760617819264
+              }
+            }
+          }
+        ],
+        "provisional": true,
+        "admissions_forecast": null,
+        "discharges_forecast": null,
+        "scope": "ICU",
+        "limitations": [
+          "Expected daily snapshots, not within-day peaks.",
+          "Actual staffed capacity and bed readiness must be verified.",
+          "Missing admissions or discharges are null, not zero.",
+          "Direct census forecasts cannot establish unconstrained unmet demand.",
+          "Local baselines are fallback estimates; do not treat as validated all-cause predictions.",
+          "The latest date is an end-of-day snapshot; no intraday admission forecast.",
+          "External forecasts must be verified by the integration owner.",
+          "Dedicated peak estimates, if supplied, are separate from daily curve maxima.",
+          "No Saudi holiday/outbreak effect has been learned by this fallback.",
+          "Empirical intervals calibrated on August 2026; marginal per-day coverage, not guaranteed on new hospitals or during outbreaks.",
+          "Counts assume current staffed capacity remains constant; do not treat predicted available beds as live inventory.",
+          "Warning policy uses original frozen forecast features, not the newly blended forecasts.",
+          "Dedicated peak and daily maximum are separate estimates.",
+          "Acute-care source is not a separately verified non-ICU ward target."
+        ],
+        "training_source": "NYSDOH adult staffed bed capacity",
+        "input_sources": [
+          "live",
+          "synthetic_seed"
+        ]
+      }
+    },
+    {
+      "hospital_id": "JED04",
+      "department": "general",
+      "computed_at": "2026-12-15 06:40:03.517727",
+      "status": "Normal",
+      "input_last_day": "2026-12-15",
+      "result": {
+        "status": "Normal",
+        "model_version": "ny_ensemble_ed_simulation_2026_12_07",
+        "date": "2026-12-15",
+        "peak": 76.05,
+        "max_daily": 69.33,
+        "score": 0.0033,
+        "score_type": "original_refined",
+        "daily_model": "ensemble_50_original_25_LGBM_MAE_25_LGBM_mean",
+        "peak_model": "ensemble_50_original_RF_50_LGBM_MAE",
+        "assumed_staffed": 480,
+        "daily": [
+          {
+            "day": "2026-12-16",
+            "rate": 66.82,
+            "estimated_occupied": 320.7,
+            "estimated_free": 159.3,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 61.237944246730926,
+                "upper_pct": 72.39359675769268
+              },
+              "0.95": {
+                "lower_pct": 52.82086679194201,
+                "upper_pct": 80.8106742124816
+              }
+            }
+          },
+          {
+            "day": "2026-12-17",
+            "rate": 67.19,
+            "estimated_occupied": 322.5,
+            "estimated_free": 157.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 60.1799413232832,
+                "upper_pct": 74.1915009523697
+              },
+              "0.95": {
+                "lower_pct": 50.7952538107686,
+                "upper_pct": 83.5761884648843
+              }
+            }
+          },
+          {
+            "day": "2026-12-18",
+            "rate": 66.96,
+            "estimated_occupied": 321.4,
+            "estimated_free": 158.6,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 59.33661129620994,
+                "upper_pct": 74.57360111043509
+              },
+              "0.95": {
+                "lower_pct": 48.10431169011319,
+                "upper_pct": 85.80590071653184
+              }
+            }
+          },
+          {
+            "day": "2026-12-19",
+            "rate": 66.01,
+            "estimated_occupied": 316.9,
+            "estimated_free": 163.1,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 57.95295943563535,
+                "upper_pct": 74.06973833261934
+              },
+              "0.95": {
+                "lower_pct": 46.118388147088396,
+                "upper_pct": 85.90430962116629
+              }
+            }
+          },
+          {
+            "day": "2026-12-20",
+            "rate": 67.87,
+            "estimated_occupied": 325.8,
+            "estimated_free": 154.2,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 59.476136810377064,
+                "upper_pct": 76.26203462167365
+              },
+              "0.95": {
+                "lower_pct": 47.38522649064246,
+                "upper_pct": 88.35294494140825
+              }
+            }
+          },
+          {
+            "day": "2026-12-21",
+            "rate": 68.51,
+            "estimated_occupied": 328.8,
+            "estimated_free": 151.2,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 60.03235357943923,
+                "upper_pct": 76.97939952191327
+              },
+              "0.95": {
+                "lower_pct": 48.058491389368854,
+                "upper_pct": 88.95326171198364
+              }
+            }
+          },
+          {
+            "day": "2026-12-22",
+            "rate": 69.33,
+            "estimated_occupied": 332.8,
+            "estimated_free": 147.2,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 60.74941969204808,
+                "upper_pct": 77.91326910502609
+              },
+              "0.95": {
+                "lower_pct": 47.4884555527318,
+                "upper_pct": 91.17423324434236
+              }
+            }
+          }
+        ],
+        "provisional": true,
+        "admissions_forecast": null,
+        "discharges_forecast": null,
+        "scope": "acute-care proxy (not verified non-ICU)",
+        "limitations": [
+          "Expected daily snapshots, not within-day peaks.",
+          "Actual staffed capacity and bed readiness must be verified.",
+          "Missing admissions or discharges are null, not zero.",
+          "Direct census forecasts cannot establish unconstrained unmet demand.",
+          "Local baselines are fallback estimates; do not treat as validated all-cause predictions.",
+          "The latest date is an end-of-day snapshot; no intraday admission forecast.",
+          "External forecasts must be verified by the integration owner.",
+          "Dedicated peak estimates, if supplied, are separate from daily curve maxima.",
+          "No Saudi holiday/outbreak effect has been learned by this fallback.",
+          "Empirical intervals calibrated on August 2026; marginal per-day coverage, not guaranteed on new hospitals or during outbreaks.",
+          "Counts assume current staffed capacity remains constant; do not treat predicted available beds as live inventory.",
+          "Warning policy uses original frozen forecast features, not the newly blended forecasts.",
+          "Dedicated peak and daily maximum are separate estimates.",
+          "Acute-care source is not a separately verified non-ICU ward target."
+        ],
+        "training_source": "NYSDOH adult staffed bed capacity",
+        "input_sources": [
+          "live",
+          "synthetic_seed"
+        ]
+      }
+    },
+    {
+      "hospital_id": "JED04",
+      "department": "icu",
+      "computed_at": "2026-12-15 06:40:03.596426",
+      "status": "Normal",
+      "input_last_day": "2026-12-15",
+      "result": {
+        "status": "Normal",
+        "model_version": "ny_ensemble_ed_simulation_2026_12_07",
+        "date": "2026-12-15",
+        "peak": 86.05,
+        "max_daily": 78.12,
+        "score": 0.1723,
+        "score_type": "original_refined",
+        "daily_model": "ensemble_50_original_25_LGBM_MAE_25_LGBM_mean",
+        "peak_model": "ensemble_50_original_RF_50_LGBM_MAE",
+        "assumed_staffed": 70,
+        "daily": [
+          {
+            "day": "2026-12-16",
+            "rate": 76.39,
+            "estimated_occupied": 53.5,
+            "estimated_free": 16.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 63.71858366191864,
+                "upper_pct": 89.06023895577565
+              },
+              "0.95": {
+                "lower_pct": 51.49218955814362,
+                "upper_pct": 101.28663305955067
+              }
+            }
+          },
+          {
+            "day": "2026-12-17",
+            "rate": 77.78,
+            "estimated_occupied": 54.4,
+            "estimated_free": 15.6,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 63.23425580655386,
+                "upper_pct": 92.31685329031835
+              },
+              "0.95": {
+                "lower_pct": 49.13027777403293,
+                "upper_pct": 106.42083132283928
+              }
+            }
+          },
+          {
+            "day": "2026-12-18",
+            "rate": 77.97,
+            "estimated_occupied": 54.6,
+            "estimated_free": 15.4,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 62.25548219362027,
+                "upper_pct": 93.68800688572544
+              },
+              "0.95": {
+                "lower_pct": 47.43205864448143,
+                "upper_pct": 108.51143043486428
+              }
+            }
+          },
+          {
+            "day": "2026-12-19",
+            "rate": 75.87,
+            "estimated_occupied": 53.1,
+            "estimated_free": 16.9,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 59.62436237823171,
+                "upper_pct": 92.12024172024373
+              },
+              "0.95": {
+                "lower_pct": 43.99245818526892,
+                "upper_pct": 107.7521459132065
+              }
+            }
+          },
+          {
+            "day": "2026-12-20",
+            "rate": 76.57,
+            "estimated_occupied": 53.6,
+            "estimated_free": 16.4,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 60.129116485416475,
+                "upper_pct": 93.01572062695062
+              },
+              "0.95": {
+                "lower_pct": 43.140170075204935,
+                "upper_pct": 110.00466703716216
+              }
+            }
+          },
+          {
+            "day": "2026-12-21",
+            "rate": 76.73,
+            "estimated_occupied": 53.7,
+            "estimated_free": 16.3,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 60.19035630344081,
+                "upper_pct": 93.26760920846311
+              },
+              "0.95": {
+                "lower_pct": 42.46190310815385,
+                "upper_pct": 110.99606240375007
+              }
+            }
+          },
+          {
+            "day": "2026-12-22",
+            "rate": 78.12,
+            "estimated_occupied": 54.7,
+            "estimated_free": 15.3,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 61.4405372519747,
+                "upper_pct": 94.80484815960058
+              },
+              "0.95": {
+                "lower_pct": 44.148337412299995,
+                "upper_pct": 112.09704799927529
+              }
+            }
+          }
+        ],
+        "provisional": true,
+        "admissions_forecast": null,
+        "discharges_forecast": null,
+        "scope": "ICU",
+        "limitations": [
+          "Expected daily snapshots, not within-day peaks.",
+          "Actual staffed capacity and bed readiness must be verified.",
+          "Missing admissions or discharges are null, not zero.",
+          "Direct census forecasts cannot establish unconstrained unmet demand.",
+          "Local baselines are fallback estimates; do not treat as validated all-cause predictions.",
+          "The latest date is an end-of-day snapshot; no intraday admission forecast.",
+          "External forecasts must be verified by the integration owner.",
+          "Dedicated peak estimates, if supplied, are separate from daily curve maxima.",
+          "No Saudi holiday/outbreak effect has been learned by this fallback.",
+          "Empirical intervals calibrated on August 2026; marginal per-day coverage, not guaranteed on new hospitals or during outbreaks.",
+          "Counts assume current staffed capacity remains constant; do not treat predicted available beds as live inventory.",
+          "Warning policy uses original frozen forecast features, not the newly blended forecasts.",
+          "Dedicated peak and daily maximum are separate estimates.",
+          "Acute-care source is not a separately verified non-ICU ward target."
+        ],
+        "training_source": "NYSDOH adult staffed bed capacity",
+        "input_sources": [
+          "live",
+          "synthetic_seed"
+        ]
+      }
+    },
+    {
+      "hospital_id": "JED05",
+      "department": "general",
+      "computed_at": "2026-12-15 06:40:03.640508",
+      "status": "Normal",
+      "input_last_day": "2026-12-15",
+      "result": {
+        "status": "Normal",
+        "model_version": "ny_ensemble_ed_simulation_2026_12_07",
+        "date": "2026-12-15",
+        "peak": 77.6,
+        "max_daily": 74.86,
+        "score": 0.0407,
+        "score_type": "original_refined",
+        "daily_model": "ensemble_50_original_25_LGBM_MAE_25_LGBM_mean",
+        "peak_model": "ensemble_50_original_RF_50_LGBM_MAE",
+        "assumed_staffed": 290,
+        "daily": [
+          {
+            "day": "2026-12-16",
+            "rate": 74.86,
+            "estimated_occupied": 217.1,
+            "estimated_free": 72.9,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 69.28158923799378,
+                "upper_pct": 80.43724174895556
+              },
+              "0.95": {
+                "lower_pct": 60.864511783204875,
+                "upper_pct": 88.85431920374447
+              }
+            }
+          },
+          {
+            "day": "2026-12-17",
+            "rate": 74.78,
+            "estimated_occupied": 216.9,
+            "estimated_free": 73.1,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 67.77508896758046,
+                "upper_pct": 81.78664859666695
+              },
+              "0.95": {
+                "lower_pct": 58.390401455065856,
+                "upper_pct": 91.17133610918155
+              }
+            }
+          },
+          {
+            "day": "2026-12-18",
+            "rate": 74.59,
+            "estimated_occupied": 216.3,
+            "estimated_free": 73.7,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 66.96845254539271,
+                "upper_pct": 82.20544235961786
+              },
+              "0.95": {
+                "lower_pct": 55.73615293929596,
+                "upper_pct": 93.43774196571461
+              }
+            }
+          },
+          {
+            "day": "2026-12-19",
+            "rate": 74.07,
+            "estimated_occupied": 214.8,
+            "estimated_free": 75.2,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 66.01249784165837,
+                "upper_pct": 82.12927673864236
+              },
+              "0.95": {
+                "lower_pct": 54.17792655311142,
+                "upper_pct": 93.96384802718931
+              }
+            }
+          },
+          {
+            "day": "2026-12-20",
+            "rate": 73.49,
+            "estimated_occupied": 213.1,
+            "estimated_free": 76.9,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 65.09779558835197,
+                "upper_pct": 81.88369339964854
+              },
+              "0.95": {
+                "lower_pct": 53.00688526861736,
+                "upper_pct": 93.97460371938314
+              }
+            }
+          },
+          {
+            "day": "2026-12-21",
+            "rate": 74.56,
+            "estimated_occupied": 216.2,
+            "estimated_free": 73.8,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 66.0913987654656,
+                "upper_pct": 83.03844470793963
+              },
+              "0.95": {
+                "lower_pct": 54.11753657539522,
+                "upper_pct": 95.01230689801001
+              }
+            }
+          },
+          {
+            "day": "2026-12-22",
+            "rate": 74.42,
+            "estimated_occupied": 215.8,
+            "estimated_free": 74.2,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 65.83913840039828,
+                "upper_pct": 83.0029878133763
+              },
+              "0.95": {
+                "lower_pct": 52.578174261082005,
+                "upper_pct": 96.26395195269257
+              }
+            }
+          }
+        ],
+        "provisional": true,
+        "admissions_forecast": null,
+        "discharges_forecast": null,
+        "scope": "acute-care proxy (not verified non-ICU)",
+        "limitations": [
+          "Expected daily snapshots, not within-day peaks.",
+          "Actual staffed capacity and bed readiness must be verified.",
+          "Missing admissions or discharges are null, not zero.",
+          "Direct census forecasts cannot establish unconstrained unmet demand.",
+          "Local baselines are fallback estimates; do not treat as validated all-cause predictions.",
+          "The latest date is an end-of-day snapshot; no intraday admission forecast.",
+          "External forecasts must be verified by the integration owner.",
+          "Dedicated peak estimates, if supplied, are separate from daily curve maxima.",
+          "No Saudi holiday/outbreak effect has been learned by this fallback.",
+          "Empirical intervals calibrated on August 2026; marginal per-day coverage, not guaranteed on new hospitals or during outbreaks.",
+          "Counts assume current staffed capacity remains constant; do not treat predicted available beds as live inventory.",
+          "Warning policy uses original frozen forecast features, not the newly blended forecasts.",
+          "Dedicated peak and daily maximum are separate estimates.",
+          "Acute-care source is not a separately verified non-ICU ward target."
+        ],
+        "training_source": "NYSDOH adult staffed bed capacity",
+        "input_sources": [
+          "live",
+          "synthetic_seed"
+        ]
+      }
+    },
+    {
+      "hospital_id": "JED05",
+      "department": "icu",
+      "computed_at": "2026-12-15 06:40:03.732594",
+      "status": "Normal",
+      "input_last_day": "2026-12-15",
+      "result": {
+        "status": "Normal",
+        "model_version": "ny_ensemble_ed_simulation_2026_12_07",
+        "date": "2026-12-15",
+        "peak": 84.69,
+        "max_daily": 75.17,
+        "score": 0.1555,
+        "score_type": "original_refined",
+        "daily_model": "ensemble_50_original_25_LGBM_MAE_25_LGBM_mean",
+        "peak_model": "ensemble_50_original_RF_50_LGBM_MAE",
+        "assumed_staffed": 50,
+        "daily": [
+          {
+            "day": "2026-12-16",
+            "rate": 73.31,
+            "estimated_occupied": 36.7,
+            "estimated_free": 13.3,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 60.641477572880945,
+                "upper_pct": 85.98313286673795
+              },
+              "0.95": {
+                "lower_pct": 48.41508346910592,
+                "upper_pct": 98.20952697051297
+              }
+            }
+          },
+          {
+            "day": "2026-12-17",
+            "rate": 74.99,
+            "estimated_occupied": 37.5,
+            "estimated_free": 12.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 60.44624890052583,
+                "upper_pct": 89.52884638429032
+              },
+              "0.95": {
+                "lower_pct": 46.3422708680049,
+                "upper_pct": 103.63282441681125
+              }
+            }
+          },
+          {
+            "day": "2026-12-18",
+            "rate": 74.96,
+            "estimated_occupied": 37.5,
+            "estimated_free": 12.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 59.23891949655446,
+                "upper_pct": 90.67144418865963
+              },
+              "0.95": {
+                "lower_pct": 44.41549594741562,
+                "upper_pct": 105.49486773779847
+              }
+            }
+          },
+          {
+            "day": "2026-12-19",
+            "rate": 73.63,
+            "estimated_occupied": 36.8,
+            "estimated_free": 13.2,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 57.3859376609568,
+                "upper_pct": 89.88181700296882
+              },
+              "0.95": {
+                "lower_pct": 41.75403346799401,
+                "upper_pct": 105.5137211959316
+              }
+            }
+          },
+          {
+            "day": "2026-12-20",
+            "rate": 73.59,
+            "estimated_occupied": 36.8,
+            "estimated_free": 13.2,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 57.15113188179515,
+                "upper_pct": 90.0377360233293
+              },
+              "0.95": {
+                "lower_pct": 40.16218547158361,
+                "upper_pct": 107.02668243354084
+              }
+            }
+          },
+          {
+            "day": "2026-12-21",
+            "rate": 74.23,
+            "estimated_occupied": 37.1,
+            "estimated_free": 12.9,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 57.69554637541512,
+                "upper_pct": 90.77279928043743
+              },
+              "0.95": {
+                "lower_pct": 39.96709318012816,
+                "upper_pct": 108.50125247572439
+              }
+            }
+          },
+          {
+            "day": "2026-12-22",
+            "rate": 75.17,
+            "estimated_occupied": 37.6,
+            "estimated_free": 12.4,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 58.48537576369462,
+                "upper_pct": 91.8496866713205
+              },
+              "0.95": {
+                "lower_pct": 41.19317592401991,
+                "upper_pct": 109.1418865109952
+              }
+            }
+          }
+        ],
+        "provisional": true,
+        "admissions_forecast": null,
+        "discharges_forecast": null,
+        "scope": "ICU",
+        "limitations": [
+          "Expected daily snapshots, not within-day peaks.",
+          "Actual staffed capacity and bed readiness must be verified.",
+          "Missing admissions or discharges are null, not zero.",
+          "Direct census forecasts cannot establish unconstrained unmet demand.",
+          "Local baselines are fallback estimates; do not treat as validated all-cause predictions.",
+          "The latest date is an end-of-day snapshot; no intraday admission forecast.",
+          "External forecasts must be verified by the integration owner.",
+          "Dedicated peak estimates, if supplied, are separate from daily curve maxima.",
+          "No Saudi holiday/outbreak effect has been learned by this fallback.",
+          "Empirical intervals calibrated on August 2026; marginal per-day coverage, not guaranteed on new hospitals or during outbreaks.",
+          "Counts assume current staffed capacity remains constant; do not treat predicted available beds as live inventory.",
+          "Warning policy uses original frozen forecast features, not the newly blended forecasts.",
+          "Dedicated peak and daily maximum are separate estimates.",
+          "Acute-care source is not a separately verified non-ICU ward target."
+        ],
+        "training_source": "NYSDOH adult staffed bed capacity",
+        "input_sources": [
+          "live",
+          "synthetic_seed"
+        ]
+      }
+    },
+    {
+      "hospital_id": "JED06",
+      "department": "general",
+      "computed_at": "2026-12-15 06:40:03.797870",
+      "status": "High pressure actual",
+      "input_last_day": "2026-12-15",
+      "result": {
+        "status": "High pressure actual",
+        "model_version": "ny_ensemble_ed_simulation_2026_12_07",
+        "date": "2026-12-15",
+        "peak": 99.63,
+        "max_daily": 95.73,
+        "score": null,
+        "score_type": "original_refined",
+        "daily_model": "ensemble_50_original_25_LGBM_MAE_25_LGBM_mean",
+        "peak_model": "ensemble_50_original_RF_50_LGBM_MAE",
+        "assumed_staffed": 285,
+        "daily": [
+          {
+            "day": "2026-12-16",
+            "rate": 95.32,
+            "estimated_occupied": 271.7,
+            "estimated_free": 13.3,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 89.74045474423218,
+                "upper_pct": 100.89610725519395
+              },
+              "0.95": {
+                "lower_pct": 81.32337728944327,
+                "upper_pct": 109.31318470998286
+              }
+            }
+          },
+          {
+            "day": "2026-12-17",
+            "rate": 95.73,
+            "estimated_occupied": 272.8,
+            "estimated_free": 12.2,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 88.7244047363013,
+                "upper_pct": 102.73596436538779
+              },
+              "0.95": {
+                "lower_pct": 79.33971722378669,
+                "upper_pct": 112.12065187790239
+              }
+            }
+          },
+          {
+            "day": "2026-12-18",
+            "rate": 95.33,
+            "estimated_occupied": 271.7,
+            "estimated_free": 13.3,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 87.70892056030884,
+                "upper_pct": 102.945910374534
+              },
+              "0.95": {
+                "lower_pct": 76.4766209542121,
+                "upper_pct": 114.17820998063074
+              }
+            }
+          },
+          {
+            "day": "2026-12-19",
+            "rate": 95.01,
+            "estimated_occupied": 270.8,
+            "estimated_free": 14.2,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 86.956435328177,
+                "upper_pct": 103.07321422516098
+              },
+              "0.95": {
+                "lower_pct": 75.12186403963004,
+                "upper_pct": 114.90778551370794
+              }
+            }
+          },
+          {
+            "day": "2026-12-20",
+            "rate": 94.74,
+            "estimated_occupied": 270.0,
+            "estimated_free": 15.0,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 86.34887176125102,
+                "upper_pct": 103.13476957254761
+              },
+              "0.95": {
+                "lower_pct": 74.25796144151641,
+                "upper_pct": 115.22567989228222
+              }
+            }
+          },
+          {
+            "day": "2026-12-21",
+            "rate": 94.09,
+            "estimated_occupied": 268.2,
+            "estimated_free": 16.8,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 85.61827799844549,
+                "upper_pct": 102.56532394091953
+              },
+              "0.95": {
+                "lower_pct": 73.64441580837511,
+                "upper_pct": 114.5391861309899
+              }
+            }
+          },
+          {
+            "day": "2026-12-22",
+            "rate": 92.65,
+            "estimated_occupied": 264.1,
+            "estimated_free": 20.9,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 84.06838054709897,
+                "upper_pct": 101.23222996007698
+              },
+              "0.95": {
+                "lower_pct": 70.80741640778268,
+                "upper_pct": 114.49319409939326
+              }
+            }
+          }
+        ],
+        "provisional": true,
+        "admissions_forecast": null,
+        "discharges_forecast": null,
+        "scope": "acute-care proxy (not verified non-ICU)",
+        "limitations": [
+          "Expected daily snapshots, not within-day peaks.",
+          "Actual staffed capacity and bed readiness must be verified.",
+          "Missing admissions or discharges are null, not zero.",
+          "Direct census forecasts cannot establish unconstrained unmet demand.",
+          "Local baselines are fallback estimates; do not treat as validated all-cause predictions.",
+          "The latest date is an end-of-day snapshot; no intraday admission forecast.",
+          "External forecasts must be verified by the integration owner.",
+          "Dedicated peak estimates, if supplied, are separate from daily curve maxima.",
+          "No Saudi holiday/outbreak effect has been learned by this fallback.",
+          "Empirical intervals calibrated on August 2026; marginal per-day coverage, not guaranteed on new hospitals or during outbreaks.",
+          "Counts assume current staffed capacity remains constant; do not treat predicted available beds as live inventory.",
+          "Warning policy uses original frozen forecast features, not the newly blended forecasts.",
+          "Dedicated peak and daily maximum are separate estimates.",
+          "Acute-care source is not a separately verified non-ICU ward target."
+        ],
+        "training_source": "NYSDOH adult staffed bed capacity",
+        "input_sources": [
+          "live",
+          "synthetic_seed"
+        ]
+      }
+    },
+    {
+      "hospital_id": "JED06",
+      "department": "icu",
+      "computed_at": "2026-12-15 06:40:03.906506",
+      "status": "Critical actual",
+      "input_last_day": "2026-12-15",
+      "result": {
+        "status": "Critical actual",
+        "model_version": "ny_ensemble_ed_simulation_2026_12_07",
+        "date": "2026-12-15",
+        "peak": 97.51,
+        "max_daily": 88.67,
+        "score": null,
+        "score_type": "original_refined",
+        "daily_model": "ensemble_50_original_25_LGBM_MAE_25_LGBM_mean",
+        "peak_model": "ensemble_50_original_RF_50_LGBM_MAE",
+        "assumed_staffed": 40,
+        "daily": [
+          {
+            "day": "2026-12-16",
+            "rate": 88.67,
+            "estimated_occupied": 35.5,
+            "estimated_free": 4.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 76.0001192954808,
+                "upper_pct": 101.3417745893378
+              },
+              "0.95": {
+                "lower_pct": 63.77372519170578,
+                "upper_pct": 113.56816869311282
+              }
+            }
+          },
+          {
+            "day": "2026-12-17",
+            "rate": 87.96,
+            "estimated_occupied": 35.2,
+            "estimated_free": 4.8,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 73.42313396351408,
+                "upper_pct": 102.50573144727856
+              },
+              "0.95": {
+                "lower_pct": 59.31915593099315,
+                "upper_pct": 116.60970947979949
+              }
+            }
+          },
+          {
+            "day": "2026-12-18",
+            "rate": 84.94,
+            "estimated_occupied": 34.0,
+            "estimated_free": 6.0,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 69.2190515980404,
+                "upper_pct": 100.65157629014557
+              },
+              "0.95": {
+                "lower_pct": 54.39562804890156,
+                "upper_pct": 115.47499983928441
+              }
+            }
+          },
+          {
+            "day": "2026-12-19",
+            "rate": 82.04,
+            "estimated_occupied": 32.8,
+            "estimated_free": 7.2,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 65.79427157845787,
+                "upper_pct": 98.29015092046988
+              },
+              "0.95": {
+                "lower_pct": 50.16236738549508,
+                "upper_pct": 113.92205511343266
+              }
+            }
+          },
+          {
+            "day": "2026-12-20",
+            "rate": 82.64,
+            "estimated_occupied": 33.1,
+            "estimated_free": 6.9,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 66.19375343644117,
+                "upper_pct": 99.08035757797532
+              },
+              "0.95": {
+                "lower_pct": 49.20480702622963,
+                "upper_pct": 116.06930398818686
+              }
+            }
+          },
+          {
+            "day": "2026-12-21",
+            "rate": 83.14,
+            "estimated_occupied": 33.3,
+            "estimated_free": 6.7,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 66.60515751190675,
+                "upper_pct": 99.68241041692906
+              },
+              "0.95": {
+                "lower_pct": 48.876704316619794,
+                "upper_pct": 117.41086361221602
+              }
+            }
+          },
+          {
+            "day": "2026-12-22",
+            "rate": 83.58,
+            "estimated_occupied": 33.4,
+            "estimated_free": 6.6,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 66.90273693583539,
+                "upper_pct": 100.26704784346127
+              },
+              "0.95": {
+                "lower_pct": 49.610537096160684,
+                "upper_pct": 117.55924768313598
+              }
+            }
+          }
+        ],
+        "provisional": true,
+        "admissions_forecast": null,
+        "discharges_forecast": null,
+        "scope": "ICU",
+        "limitations": [
+          "Expected daily snapshots, not within-day peaks.",
+          "Actual staffed capacity and bed readiness must be verified.",
+          "Missing admissions or discharges are null, not zero.",
+          "Direct census forecasts cannot establish unconstrained unmet demand.",
+          "Local baselines are fallback estimates; do not treat as validated all-cause predictions.",
+          "The latest date is an end-of-day snapshot; no intraday admission forecast.",
+          "External forecasts must be verified by the integration owner.",
+          "Dedicated peak estimates, if supplied, are separate from daily curve maxima.",
+          "No Saudi holiday/outbreak effect has been learned by this fallback.",
+          "Empirical intervals calibrated on August 2026; marginal per-day coverage, not guaranteed on new hospitals or during outbreaks.",
+          "Counts assume current staffed capacity remains constant; do not treat predicted available beds as live inventory.",
+          "Warning policy uses original frozen forecast features, not the newly blended forecasts.",
+          "Dedicated peak and daily maximum are separate estimates.",
+          "Acute-care source is not a separately verified non-ICU ward target."
+        ],
+        "training_source": "NYSDOH adult staffed bed capacity",
+        "input_sources": [
+          "live",
+          "synthetic_seed"
+        ]
+      }
+    },
+    {
+      "hospital_id": "JED07",
+      "department": "general",
+      "computed_at": "2026-12-15 06:40:03.973094",
+      "status": "Warning",
+      "input_last_day": "2026-12-15",
+      "result": {
+        "status": "Warning",
+        "model_version": "ny_ensemble_ed_simulation_2026_12_07",
+        "date": "2026-12-15",
+        "peak": 90.79,
+        "max_daily": 84.21,
+        "score": 0.388,
+        "score_type": "original_refined",
+        "daily_model": "ensemble_50_original_25_LGBM_MAE_25_LGBM_mean",
+        "peak_model": "ensemble_50_original_RF_50_LGBM_MAE",
+        "assumed_staffed": 330,
+        "daily": [
+          {
+            "day": "2026-12-16",
+            "rate": 84.21,
+            "estimated_occupied": 277.9,
+            "estimated_free": 52.1,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 78.63696402617009,
+                "upper_pct": 89.79261653713183
+              },
+              "0.95": {
+                "lower_pct": 70.21988657138117,
+                "upper_pct": 98.20969399192076
+              }
+            }
+          },
+          {
+            "day": "2026-12-17",
+            "rate": 82.86,
+            "estimated_occupied": 273.4,
+            "estimated_free": 56.6,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 75.85056190531182,
+                "upper_pct": 89.86212153439831
+              },
+              "0.95": {
+                "lower_pct": 66.46587439279722,
+                "upper_pct": 99.24680904691292
+              }
+            }
+          },
+          {
+            "day": "2026-12-18",
+            "rate": 82.57,
+            "estimated_occupied": 272.5,
+            "estimated_free": 57.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 74.95270830047683,
+                "upper_pct": 90.18969811470198
+              },
+              "0.95": {
+                "lower_pct": 63.72040869438008,
+                "upper_pct": 101.42199772079873
+              }
+            }
+          },
+          {
+            "day": "2026-12-19",
+            "rate": 83.28,
+            "estimated_occupied": 274.8,
+            "estimated_free": 55.2,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 75.22633891325172,
+                "upper_pct": 91.34311781023571
+              },
+              "0.95": {
+                "lower_pct": 63.39176762470477,
+                "upper_pct": 103.17768909878266
+              }
+            }
+          },
+          {
+            "day": "2026-12-20",
+            "rate": 82.58,
+            "estimated_occupied": 272.5,
+            "estimated_free": 57.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 74.19200816882719,
+                "upper_pct": 90.97790598012378
+              },
+              "0.95": {
+                "lower_pct": 62.10109784909259,
+                "upper_pct": 103.06881629985838
+              }
+            }
+          },
+          {
+            "day": "2026-12-21",
+            "rate": 83.77,
+            "estimated_occupied": 276.4,
+            "estimated_free": 53.6,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 75.29372796752425,
+                "upper_pct": 92.24077390999828
+              },
+              "0.95": {
+                "lower_pct": 63.31986577745387,
+                "upper_pct": 104.21463610006866
+              }
+            }
+          },
+          {
+            "day": "2026-12-22",
+            "rate": 83.4,
+            "estimated_occupied": 275.2,
+            "estimated_free": 54.8,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 74.82158212273482,
+                "upper_pct": 91.98543153571283
+              },
+              "0.95": {
+                "lower_pct": 61.560617983418545,
+                "upper_pct": 105.2463956750291
+              }
+            }
+          }
+        ],
+        "provisional": true,
+        "admissions_forecast": null,
+        "discharges_forecast": null,
+        "scope": "acute-care proxy (not verified non-ICU)",
+        "limitations": [
+          "Expected daily snapshots, not within-day peaks.",
+          "Actual staffed capacity and bed readiness must be verified.",
+          "Missing admissions or discharges are null, not zero.",
+          "Direct census forecasts cannot establish unconstrained unmet demand.",
+          "Local baselines are fallback estimates; do not treat as validated all-cause predictions.",
+          "The latest date is an end-of-day snapshot; no intraday admission forecast.",
+          "External forecasts must be verified by the integration owner.",
+          "Dedicated peak estimates, if supplied, are separate from daily curve maxima.",
+          "No Saudi holiday/outbreak effect has been learned by this fallback.",
+          "Empirical intervals calibrated on August 2026; marginal per-day coverage, not guaranteed on new hospitals or during outbreaks.",
+          "Counts assume current staffed capacity remains constant; do not treat predicted available beds as live inventory.",
+          "Warning policy uses original frozen forecast features, not the newly blended forecasts.",
+          "Dedicated peak and daily maximum are separate estimates.",
+          "Acute-care source is not a separately verified non-ICU ward target."
+        ],
+        "training_source": "NYSDOH adult staffed bed capacity",
+        "input_sources": [
+          "live",
+          "synthetic_seed"
+        ]
+      }
+    },
+    {
+      "hospital_id": "JED07",
+      "department": "icu",
+      "computed_at": "2026-12-15 06:40:04.068686",
+      "status": "Warning",
+      "input_last_day": "2026-12-15",
+      "result": {
+        "status": "Warning",
+        "model_version": "ny_ensemble_ed_simulation_2026_12_07",
+        "date": "2026-12-15",
+        "peak": 89.99,
+        "max_daily": 80.96,
+        "score": 0.4157,
+        "score_type": "original_refined",
+        "daily_model": "ensemble_50_original_25_LGBM_MAE_25_LGBM_mean",
+        "peak_model": "ensemble_50_original_RF_50_LGBM_MAE",
+        "assumed_staffed": 50,
+        "daily": [
+          {
+            "day": "2026-12-16",
+            "rate": 80.96,
+            "estimated_occupied": 40.5,
+            "estimated_free": 9.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 68.29244760714593,
+                "upper_pct": 93.63410290100293
+              },
+              "0.95": {
+                "lower_pct": 56.06605350337091,
+                "upper_pct": 105.86049700477795
+              }
+            }
+          },
+          {
+            "day": "2026-12-17",
+            "rate": 79.91,
+            "estimated_occupied": 40.0,
+            "estimated_free": 10.0,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 65.37058693661236,
+                "upper_pct": 94.45318442037684
+              },
+              "0.95": {
+                "lower_pct": 51.26660890409143,
+                "upper_pct": 108.55716245289777
+              }
+            }
+          },
+          {
+            "day": "2026-12-18",
+            "rate": 78.78,
+            "estimated_occupied": 39.4,
+            "estimated_free": 10.6,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 63.06190786326259,
+                "upper_pct": 94.49443255536777
+              },
+              "0.95": {
+                "lower_pct": 48.23848431412375,
+                "upper_pct": 109.3178561045066
+              }
+            }
+          },
+          {
+            "day": "2026-12-19",
+            "rate": 78.17,
+            "estimated_occupied": 39.1,
+            "estimated_free": 10.9,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 61.92119466771355,
+                "upper_pct": 94.41707400972557
+              },
+              "0.95": {
+                "lower_pct": 46.289290474750764,
+                "upper_pct": 110.04897820268835
+              }
+            }
+          },
+          {
+            "day": "2026-12-20",
+            "rate": 77.31,
+            "estimated_occupied": 38.7,
+            "estimated_free": 11.3,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 60.86616408345266,
+                "upper_pct": 93.75276822498681
+              },
+              "0.95": {
+                "lower_pct": 43.87721767324112,
+                "upper_pct": 110.74171463519835
+              }
+            }
+          },
+          {
+            "day": "2026-12-21",
+            "rate": 78.4,
+            "estimated_occupied": 39.2,
+            "estimated_free": 10.8,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 61.85901982733719,
+                "upper_pct": 94.9362727323595
+              },
+              "0.95": {
+                "lower_pct": 44.13056663205023,
+                "upper_pct": 112.66472592764646
+              }
+            }
+          },
+          {
+            "day": "2026-12-22",
+            "rate": 79.4,
+            "estimated_occupied": 39.7,
+            "estimated_free": 10.3,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 62.71697858651578,
+                "upper_pct": 96.08128949414166
+              },
+              "0.95": {
+                "lower_pct": 45.42477874684107,
+                "upper_pct": 113.37348933381637
+              }
+            }
+          }
+        ],
+        "provisional": true,
+        "admissions_forecast": null,
+        "discharges_forecast": null,
+        "scope": "ICU",
+        "limitations": [
+          "Expected daily snapshots, not within-day peaks.",
+          "Actual staffed capacity and bed readiness must be verified.",
+          "Missing admissions or discharges are null, not zero.",
+          "Direct census forecasts cannot establish unconstrained unmet demand.",
+          "Local baselines are fallback estimates; do not treat as validated all-cause predictions.",
+          "The latest date is an end-of-day snapshot; no intraday admission forecast.",
+          "External forecasts must be verified by the integration owner.",
+          "Dedicated peak estimates, if supplied, are separate from daily curve maxima.",
+          "No Saudi holiday/outbreak effect has been learned by this fallback.",
+          "Empirical intervals calibrated on August 2026; marginal per-day coverage, not guaranteed on new hospitals or during outbreaks.",
+          "Counts assume current staffed capacity remains constant; do not treat predicted available beds as live inventory.",
+          "Warning policy uses original frozen forecast features, not the newly blended forecasts.",
+          "Dedicated peak and daily maximum are separate estimates.",
+          "Acute-care source is not a separately verified non-ICU ward target."
+        ],
+        "training_source": "NYSDOH adult staffed bed capacity",
+        "input_sources": [
+          "live",
+          "synthetic_seed"
+        ]
+      }
+    },
+    {
+      "hospital_id": "JED08",
+      "department": "general",
+      "computed_at": "2026-12-15 06:40:04.134842",
+      "status": "Normal",
+      "input_last_day": "2026-12-15",
+      "result": {
+        "status": "Normal",
+        "model_version": "ny_ensemble_ed_simulation_2026_12_07",
+        "date": "2026-12-15",
+        "peak": 77.86,
+        "max_daily": 75.81,
+        "score": 0.0156,
+        "score_type": "original_refined",
+        "daily_model": "ensemble_50_original_25_LGBM_MAE_25_LGBM_mean",
+        "peak_model": "ensemble_50_original_RF_50_LGBM_MAE",
+        "assumed_staffed": 405,
+        "daily": [
+          {
+            "day": "2026-12-16",
+            "rate": 75.19,
+            "estimated_occupied": 304.5,
+            "estimated_free": 100.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 69.61055672419312,
+                "upper_pct": 80.76620923515486
+              },
+              "0.95": {
+                "lower_pct": 61.19347926940419,
+                "upper_pct": 89.18328668994378
+              }
+            }
+          },
+          {
+            "day": "2026-12-17",
+            "rate": 75.52,
+            "estimated_occupied": 305.8,
+            "estimated_free": 99.2,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 68.51200691750029,
+                "upper_pct": 82.52356654658678
+              },
+              "0.95": {
+                "lower_pct": 59.127319404985684,
+                "upper_pct": 91.90825405910138
+              }
+            }
+          },
+          {
+            "day": "2026-12-18",
+            "rate": 75.49,
+            "estimated_occupied": 305.7,
+            "estimated_free": 99.3,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 67.87439256277156,
+                "upper_pct": 83.11138237699672
+              },
+              "0.95": {
+                "lower_pct": 56.642092956674816,
+                "upper_pct": 94.34368198309346
+              }
+            }
+          },
+          {
+            "day": "2026-12-19",
+            "rate": 74.77,
+            "estimated_occupied": 302.8,
+            "estimated_free": 102.2,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 66.71570995925083,
+                "upper_pct": 82.83248885623482
+              },
+              "0.95": {
+                "lower_pct": 54.881138670703876,
+                "upper_pct": 94.66706014478177
+              }
+            }
+          },
+          {
+            "day": "2026-12-20",
+            "rate": 74.17,
+            "estimated_occupied": 300.4,
+            "estimated_free": 104.6,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 65.77489405398208,
+                "upper_pct": 82.56079186527867
+              },
+              "0.95": {
+                "lower_pct": 53.683983734247484,
+                "upper_pct": 94.65170218501328
+              }
+            }
+          },
+          {
+            "day": "2026-12-21",
+            "rate": 75.5,
+            "estimated_occupied": 305.8,
+            "estimated_free": 99.2,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 67.03117549533867,
+                "upper_pct": 83.9782214378127
+              },
+              "0.95": {
+                "lower_pct": 55.057313305268295,
+                "upper_pct": 95.95208362788308
+              }
+            }
+          },
+          {
+            "day": "2026-12-22",
+            "rate": 75.81,
+            "estimated_occupied": 307.0,
+            "estimated_free": 98.0,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 67.2239352752093,
+                "upper_pct": 84.38778468818731
+              },
+              "0.95": {
+                "lower_pct": 53.96297113589302,
+                "upper_pct": 97.6487488275036
+              }
+            }
+          }
+        ],
+        "provisional": true,
+        "admissions_forecast": null,
+        "discharges_forecast": null,
+        "scope": "acute-care proxy (not verified non-ICU)",
+        "limitations": [
+          "Expected daily snapshots, not within-day peaks.",
+          "Actual staffed capacity and bed readiness must be verified.",
+          "Missing admissions or discharges are null, not zero.",
+          "Direct census forecasts cannot establish unconstrained unmet demand.",
+          "Local baselines are fallback estimates; do not treat as validated all-cause predictions.",
+          "The latest date is an end-of-day snapshot; no intraday admission forecast.",
+          "External forecasts must be verified by the integration owner.",
+          "Dedicated peak estimates, if supplied, are separate from daily curve maxima.",
+          "No Saudi holiday/outbreak effect has been learned by this fallback.",
+          "Empirical intervals calibrated on August 2026; marginal per-day coverage, not guaranteed on new hospitals or during outbreaks.",
+          "Counts assume current staffed capacity remains constant; do not treat predicted available beds as live inventory.",
+          "Warning policy uses original frozen forecast features, not the newly blended forecasts.",
+          "Dedicated peak and daily maximum are separate estimates.",
+          "Acute-care source is not a separately verified non-ICU ward target."
+        ],
+        "training_source": "NYSDOH adult staffed bed capacity",
+        "input_sources": [
+          "live",
+          "synthetic_seed"
+        ]
+      }
+    },
+    {
+      "hospital_id": "JED08",
+      "department": "icu",
+      "computed_at": "2026-12-15 06:40:04.272951",
+      "status": "Normal",
+      "input_last_day": "2026-12-15",
+      "result": {
+        "status": "Normal",
+        "model_version": "ny_ensemble_ed_simulation_2026_12_07",
+        "date": "2026-12-15",
+        "peak": 85.14,
+        "max_daily": 75.01,
+        "score": 0.0593,
+        "score_type": "original_refined",
+        "daily_model": "ensemble_50_original_25_LGBM_MAE_25_LGBM_mean",
+        "peak_model": "ensemble_50_original_RF_50_LGBM_MAE",
+        "assumed_staffed": 70,
+        "daily": [
+          {
+            "day": "2026-12-16",
+            "rate": 73.38,
+            "estimated_occupied": 51.4,
+            "estimated_free": 18.6,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 60.70870915746298,
+                "upper_pct": 86.05036445131998
+              },
+              "0.95": {
+                "lower_pct": 48.482315053687955,
+                "upper_pct": 98.276758555095
+              }
+            }
+          },
+          {
+            "day": "2026-12-17",
+            "rate": 75.01,
+            "estimated_occupied": 52.5,
+            "estimated_free": 17.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 60.47342908139201,
+                "upper_pct": 89.5560265651565
+              },
+              "0.95": {
+                "lower_pct": 46.369451048871085,
+                "upper_pct": 103.66000459767743
+              }
+            }
+          },
+          {
+            "day": "2026-12-18",
+            "rate": 74.71,
+            "estimated_occupied": 52.3,
+            "estimated_free": 17.7,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 58.996704129756,
+                "upper_pct": 90.42922882186117
+              },
+              "0.95": {
+                "lower_pct": 44.17328058061716,
+                "upper_pct": 105.25265237100001
+              }
+            }
+          },
+          {
+            "day": "2026-12-19",
+            "rate": 73.54,
+            "estimated_occupied": 51.5,
+            "estimated_free": 18.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 57.29683091720993,
+                "upper_pct": 89.79271025922195
+              },
+              "0.95": {
+                "lower_pct": 41.664926724247145,
+                "upper_pct": 105.42461445218473
+              }
+            }
+          },
+          {
+            "day": "2026-12-20",
+            "rate": 73.81,
+            "estimated_occupied": 51.7,
+            "estimated_free": 18.3,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 57.36455797878763,
+                "upper_pct": 90.25116212032178
+              },
+              "0.95": {
+                "lower_pct": 40.37561156857609,
+                "upper_pct": 107.24010853053332
+              }
+            }
+          },
+          {
+            "day": "2026-12-21",
+            "rate": 74.37,
+            "estimated_occupied": 52.1,
+            "estimated_free": 17.9,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 57.830305794512626,
+                "upper_pct": 90.90755869953493
+              },
+              "0.95": {
+                "lower_pct": 40.101852599225666,
+                "upper_pct": 108.63601189482189
+              }
+            }
+          },
+          {
+            "day": "2026-12-22",
+            "rate": 74.98,
+            "estimated_occupied": 52.5,
+            "estimated_free": 17.5,
+            "predicted_interval": {
+              "0.8": {
+                "lower_pct": 58.29779140197435,
+                "upper_pct": 91.66210230960023
+              },
+              "0.95": {
+                "lower_pct": 41.00559156229964,
+                "upper_pct": 108.95430214927494
+              }
+            }
+          }
+        ],
+        "provisional": true,
+        "admissions_forecast": null,
+        "discharges_forecast": null,
+        "scope": "ICU",
+        "limitations": [
+          "Expected daily snapshots, not within-day peaks.",
+          "Actual staffed capacity and bed readiness must be verified.",
+          "Missing admissions or discharges are null, not zero.",
+          "Direct census forecasts cannot establish unconstrained unmet demand.",
+          "Local baselines are fallback estimates; do not treat as validated all-cause predictions.",
+          "The latest date is an end-of-day snapshot; no intraday admission forecast.",
+          "External forecasts must be verified by the integration owner.",
+          "Dedicated peak estimates, if supplied, are separate from daily curve maxima.",
+          "No Saudi holiday/outbreak effect has been learned by this fallback.",
+          "Empirical intervals calibrated on August 2026; marginal per-day coverage, not guaranteed on new hospitals or during outbreaks.",
+          "Counts assume current staffed capacity remains constant; do not treat predicted available beds as live inventory.",
+          "Warning policy uses original frozen forecast features, not the newly blended forecasts.",
+          "Dedicated peak and daily maximum are separate estimates.",
+          "Acute-care source is not a separately verified non-ICU ward target."
+        ],
+        "training_source": "NYSDOH adult staffed bed capacity",
+        "input_sources": [
+          "live",
+          "synthetic_seed"
+        ]
+      }
+    }
+  ]
+}

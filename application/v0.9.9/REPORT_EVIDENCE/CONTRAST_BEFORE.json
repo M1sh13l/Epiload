@@ -1,0 +1,149 @@
+{
+  "scope": "Computed styles of source-matched static fixture, not live application or WCAG certification",
+  "checks": [
+    {
+      "theme": "light",
+      "component": "topbar-avatar",
+      "fg": "rgb(15, 118, 110)",
+      "bg": "rgb(200, 233, 228)",
+      "background_element": "DIV",
+      "visible": true,
+      "ratio": 4.2305,
+      "status": "FAIL"
+    },
+    {
+      "theme": "light",
+      "component": "chart-avatar",
+      "fg": "rgb(15, 118, 110)",
+      "bg": "rgb(200, 233, 228)",
+      "background_element": "DIV",
+      "visible": true,
+      "ratio": 4.2305,
+      "status": "FAIL"
+    },
+    {
+      "theme": "light",
+      "component": "large-avatar",
+      "fg": "rgb(15, 118, 110)",
+      "bg": "rgb(200, 233, 228)",
+      "background_element": "DIV",
+      "visible": true,
+      "ratio": 4.2305,
+      "status": "FAIL"
+    },
+    {
+      "theme": "light",
+      "component": "profile",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(15, 118, 110)",
+      "background_element": "DIV",
+      "visible": true,
+      "ratio": 5.4733,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "component": "chart-blood",
+      "fg": "rgb(185, 28, 28)",
+      "bg": "rgb(255, 255, 255)",
+      "background_element": "SECTION",
+      "visible": true,
+      "ratio": 6.47,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "component": "detail-blood",
+      "fg": "rgb(185, 28, 28)",
+      "bg": "rgb(243, 246, 249)",
+      "background_element": "BODY",
+      "visible": true,
+      "ratio": 5.9651,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "component": "chart-unknown",
+      "fg": "rgb(81, 94, 112)",
+      "bg": "rgb(255, 255, 255)",
+      "background_element": "SECTION",
+      "visible": true,
+      "ratio": 6.5936,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "component": "topbar-avatar",
+      "fg": "rgb(45, 212, 191)",
+      "bg": "rgb(22, 64, 67)",
+      "background_element": "DIV",
+      "visible": true,
+      "ratio": 6.1029,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "component": "chart-avatar",
+      "fg": "rgb(45, 212, 191)",
+      "bg": "rgb(22, 64, 67)",
+      "background_element": "DIV",
+      "visible": true,
+      "ratio": 6.1029,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "component": "large-avatar",
+      "fg": "rgb(45, 212, 191)",
+      "bg": "rgb(22, 64, 67)",
+      "background_element": "DIV",
+      "visible": true,
+      "ratio": 6.1029,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "component": "profile",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(15, 118, 110)",
+      "background_element": "DIV",
+      "visible": true,
+      "ratio": 5.4733,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "component": "chart-blood",
+      "fg": "rgb(185, 28, 28)",
+      "bg": "rgb(22, 28, 37)",
+      "background_element": "SECTION",
+      "visible": true,
+      "ratio": 2.6454,
+      "status": "FAIL"
+    },
+    {
+      "theme": "dark",
+      "component": "detail-blood",
+      "fg": "rgb(185, 28, 28)",
+      "bg": "rgb(15, 20, 27)",
+      "background_element": "BODY",
+      "visible": true,
+      "ratio": 2.8567,
+      "status": "FAIL"
+    },
+    {
+      "theme": "dark",
+      "component": "chart-unknown",
+      "fg": "rgb(170, 181, 197)",
+      "bg": "rgb(22, 28, 37)",
+      "background_element": "SECTION",
+      "visible": true,
+      "ratio": 8.2523,
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "PASS": 9,
+    "FAIL": 5
+  }
+}

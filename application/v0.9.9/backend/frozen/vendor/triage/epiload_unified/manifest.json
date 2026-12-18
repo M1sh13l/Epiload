@@ -1,0 +1,10 @@
+{
+  "version": "3.0-research",
+  "hashes": {
+    "unified.py": "9f297191b81be479d3a6ff40deeba92e90a7890491df5ad31dfda2ece34b3ee9",
+    "ktas_adult_word_char_candidate.joblib": "32b6b31c6e1143d2352f9e9b5b02cbaf41bdbc9dded9386b2fe7b8c49363eb10",
+    "screen_models.joblib": "4b30e6093e8c70d970848c7f4d7c8d0c9d02e80bb446b5e5b0b8916a35a97309",
+    "screen_training.json": "3b54e4ddc06f89ba39986bbf10d6f1d59f98481814c8531b4664a836293f8375",
+    "candidate_manifest.json": "004d15979ca55698a0b984e5c0cc84fea661f3c4f0fa995920acb9c0b2f51fac"
+  }
+}

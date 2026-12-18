@@ -1,0 +1,70 @@
+2026-12-15 07:23:03,759 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2026-12-15 07:23:03,760 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+2026-12-15 07:23:03,778 INFO alembic.runtime.migration: Running upgrade  -> 0001, initial schema
+2026-12-15 07:23:03,875 INFO alembic.runtime.migration: Running upgrade 0001 -> 0002, clinical charting
+2026-12-15 07:23:03,932 INFO alembic.runtime.migration: Running upgrade 0002 -> 0003, staff profiles and scheduling
+2026-12-15 07:23:03,987 INFO alembic.runtime.migration: Running upgrade 0003 -> 0004, patient obstetric profile, notes, care messages
+2026-12-15 07:23:04,043 INFO alembic.runtime.migration: Running upgrade 0004 -> 0005, positions attending care plans appointments
+2026-12-15 07:23:04,080 INFO alembic.runtime.migration: Running upgrade 0005 -> 0006, progress note format
+2026-12-15 07:23:04,092 INFO alembic.runtime.migration: Running upgrade 0006 -> 0007, transfer module
+2026-12-15 07:23:04,154 INFO alembic.runtime.migration: Running upgrade 0007 -> 0008, Separate ED simulation observations, without changing inpatient inventory.
+2026-12-15 07:23:04,160 INFO alembic.runtime.migration: Running upgrade 0008 -> 0009, Patient-level ED encounters, events and daily reconciliation.
+Revision ID: 0009
+Revises: 0008
+2026-12-15 07:23:04,184 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2026-12-15 07:23:04,185 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+2026-12-15 07:23:04,208 INFO alembic.runtime.migration: Running upgrade 0009 -> 0010, Track server-side inactivity; revoke legacy sessions on upgrade.
+2026-12-15 07:23:04,228 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2026-12-15 07:23:04,228 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+2026-12-15 07:23:04,241 INFO alembic.runtime.migration: Running upgrade 0010 -> 0011, Explicit transport employee assignment; legacy trips require dispatcher confirmation.
+PASS migration 0009 -> 0011; old account preserved and legacy session revoked
+2026-12-15 07:23:08,486 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:23:08,826 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:23:08,981 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:23:09,133 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:23:09,167 INFO httpx: HTTP Request: GET http://testserver/api/auth/me "HTTP/1.1 200 OK"
+2026-12-15 07:23:09,208 INFO httpx: HTTP Request: POST http://testserver/api/auth/activity "HTTP/1.1 200 OK"
+2026-12-15 07:23:09,248 INFO httpx: HTTP Request: GET http://testserver/api/auth/me "HTTP/1.1 401 Unauthorized"
+2026-12-15 07:23:09,266 INFO httpx: HTTP Request: GET http://testserver/api/auth/me "HTTP/1.1 401 Unauthorized"
+2026-12-15 07:23:09,494 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:23:09,510 INFO httpx: HTTP Request: GET http://testserver/api/auth/me "HTTP/1.1 401 Unauthorized"
+PASS login, activity refresh, inactivity denial, repeated denial and absolute expiration
+2026-12-15 07:23:09,782 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:23:09,820 INFO httpx: HTTP Request: GET http://testserver/api/patients/JED05-patient/chart "HTTP/1.1 403 Forbidden"
+2026-12-15 07:23:09,851 INFO httpx: HTTP Request: GET http://testserver/api/patients/JED05-patient "HTTP/1.1 403 Forbidden"
+2026-12-15 07:23:09,898 INFO httpx: HTTP Request: POST http://testserver/api/patients/JED05-patient/assign-me "HTTP/1.1 200 OK"
+2026-12-15 07:23:10,033 INFO httpx: HTTP Request: GET http://testserver/api/patients/JED05-patient/chart "HTTP/1.1 200 OK"
+2026-12-15 07:23:10,070 INFO httpx: HTTP Request: GET http://testserver/api/patients/JED05-patient "HTTP/1.1 200 OK"
+2026-12-15 07:23:10,252 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:23:10,493 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:23:10,697 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-15 07:23:10,721 INFO httpx: HTTP Request: GET http://testserver/api/patients/JED05-patient "HTTP/1.1 200 OK"
+2026-12-15 07:23:10,742 INFO httpx: HTTP Request: GET http://testserver/api/patients?q=1000000008 "HTTP/1.1 200 OK"
+2026-12-15 07:23:10,753 INFO httpx: HTTP Request: GET http://testserver/api/patients/JED05-patient/chart "HTTP/1.1 403 Forbidden"
+2026-12-15 07:23:10,781 INFO httpx: HTTP Request: GET http://testserver/api/patients/JED05-patient "HTTP/1.1 200 OK"
+2026-12-15 07:23:10,798 INFO httpx: HTTP Request: GET http://testserver/api/patients?q=1000000008 "HTTP/1.1 200 OK"
+2026-12-15 07:23:10,809 INFO httpx: HTTP Request: GET http://testserver/api/patients/JED05-patient/chart "HTTP/1.1 403 Forbidden"
+2026-12-15 07:23:10,827 INFO httpx: HTTP Request: GET http://testserver/api/audit "HTTP/1.1 200 OK"
+2026-12-15 07:23:10,850 INFO httpx: HTTP Request: GET http://testserver/api/transfers "HTTP/1.1 200 OK"
+2026-12-15 07:23:10,873 INFO httpx: HTTP Request: GET http://testserver/api/transfers "HTTP/1.1 200 OK"
+2026-12-15 07:23:10,900 INFO httpx: HTTP Request: POST http://testserver/api/orders/1/acknowledge "HTTP/1.1 200 OK"
+2026-12-15 07:23:10,913 INFO httpx: HTTP Request: POST http://testserver/api/orders/1/complete "HTTP/1.1 403 Forbidden"
+2026-12-15 07:23:10,930 INFO httpx: HTTP Request: POST http://testserver/api/orders/1/complete "HTTP/1.1 403 Forbidden"
+PASS assigned chart, operational patient redaction/search, audit minimization, transfer role disclosure and diagnostic completion denial
+2026-12-15 07:23:10,983 INFO httpx: HTTP Request: POST http://testserver/api/patients/JED05-patient/discharge "HTTP/1.1 200 OK"
+2026-12-15 07:23:11,000 INFO httpx: HTTP Request: PATCH http://testserver/api/beds/1 "HTTP/1.1 409 Conflict"
+2026-12-15 07:23:11,014 INFO httpx: HTTP Request: POST http://testserver/api/beds/1/ready "HTTP/1.1 403 Forbidden"
+2026-12-15 07:23:11,025 INFO httpx: HTTP Request: POST http://testserver/api/beds/1/ready "HTTP/1.1 403 Forbidden"
+2026-12-15 07:23:11,045 INFO httpx: HTTP Request: GET http://testserver/api/bed-board "HTTP/1.1 200 OK"
+2026-12-15 07:23:11,080 INFO httpx: HTTP Request: POST http://testserver/api/beds/1/ready "HTTP/1.1 200 OK"
+2026-12-15 07:23:11,093 INFO httpx: HTTP Request: POST http://testserver/api/beds/1/ready "HTTP/1.1 409 Conflict"
+PASS discharge -> cleaning, generic bypass denied, wrong hospital and role denied, ready and duplicate denied
+2026-12-15 07:23:11,114 INFO httpx: HTTP Request: GET http://testserver/api/outpatients?day=2026-12-15 "HTTP/1.1 200 OK"
+2026-12-15 07:23:11,155 INFO httpx: HTTP Request: POST http://testserver/api/appointments/1 "HTTP/1.1 403 Forbidden"
+PASS previous hospital outpatient read and mutation denied; foreign keys intact
+PASS existing feasibility rules: isolation/ventilator/specialty shortages, zero staffed capacity, stale capacity
+2026-12-15 07:23:11,237 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2026-12-15 07:23:11,237 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+2026-12-15 07:23:11,244 INFO alembic.runtime.migration: Running downgrade 0011 -> 0010, Explicit transport employee assignment; legacy trips require dispatcher confirmation.
+2026-12-15 07:23:11,254 INFO alembic.runtime.migration: Running downgrade 0010 -> 0009, Track server-side inactivity; revoke legacy sessions on upgrade.
+PASS downgrade revokes sessions, preserves patients

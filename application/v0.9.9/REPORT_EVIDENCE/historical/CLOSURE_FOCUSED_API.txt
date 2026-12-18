@@ -1,0 +1,11 @@
+Executed targeted pytest tests: three Ward probes plus existing lifecycle, rejection, Model 1 and Model 2 reference parity tests.
+Fresh isolated SQLite, Linux, OMP/BLAS threads=1; no user DB.
+jed06-head-nurse: 276 rows, API 0.302s (isolated Linux SQLite)
+jed06-head-nurse: first authorized chart 0.017s
+jed06-cno: 276 rows, API 0.286s (isolated Linux SQLite)
+jed06-cno: first authorized chart 0.011s
+jed06-charge-nurse: 3 rows, API 0.122s (isolated Linux SQLite)
+jed06-charge-nurse: first authorized chart 0.010s
+7 passed in 32.58s
+exit=0
+The API lifecycle test sets up an explicit synthetic care assignment in its fixture. Not a browser journey.

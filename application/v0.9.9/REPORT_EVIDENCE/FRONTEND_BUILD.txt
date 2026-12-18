@@ -1,0 +1,12 @@
+npm error Exit handler never called!
+npm error This is an error with npm itself. Please report this error at:
+npm error   <https://github.com/npm/cli/issues>
+npm error A complete log of this run can be found in: /home/oai/.npm/_logs/2026-12-15T06_36_44_555Z-debug-0.log
+npm_ci_exit=1
+
+Registry retrieval evidence (selected sanitized lines):
+263 http fetch GET https://registry.npmjs.org/yallist/-/yallist-3.1.1.tgz attempt 1 failed with EAI_AGAIN
+264 http fetch GET https://registry.npmjs.org/vite/-/vite-7.3.8.tgz attempt 1 failed with EAI_AGAIN
+265 http fetch GET https://registry.npmjs.org/update-browserslist-db/-/update-browserslist-db-1.4.0.tgz attempt 1 failed with EAI_AGAIN
+266 http fetch GET https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz attempt 1 failed with EAI_AGAIN
+267 http fetch GET https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz attempt 1 failed with EAI_AGAIN

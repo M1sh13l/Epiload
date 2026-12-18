@@ -1,0 +1,6 @@
+backend/frozen/ 53 compared; 0 changed []
+backend/selected_models/ 20 compared; 0 changed []
+backend/seed_data/ 3 compared; 0 changed []
+docs/original_requirements/ 3 compared; 0 changed []
+docs/selected_models/ 9 compared; 0 changed []
+PASS: baseline immutable artifacts, operational seed inputs, original requirements and research records preserved

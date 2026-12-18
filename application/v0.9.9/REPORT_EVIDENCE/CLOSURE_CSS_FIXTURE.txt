@@ -1,0 +1,23 @@
+light muted 6.59
+light l2 6.58
+light l3 6.85
+light l4 7.13
+light news 6.47
+light warn 6.35
+light good 6.38
+light orange 6.56
+light primary 5.47
+light done 5.47
+light jdone 6.38
+dark muted 8.25
+dark l2 6.58
+dark l3 6.85
+dark l4 7.13
+dark news 6.47
+dark warn 9.82
+dark good 8.17
+dark orange 6.85
+dark primary 9.18
+dark done 9.18
+dark jdone 8.17
+22 foreground/background pairs >= 4.5:1; disabled-bed opacity preserved in both themes. Static Chromium fixture only, not EpiLoad rendering or axe conformance.

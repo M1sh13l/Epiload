@@ -1,0 +1,257 @@
+[
+  {
+    "file": "vendor/triage/README.md",
+    "sha256": "88a8827b7f58e182e7e1b87afe2f3df6df5b15477e1e5740d0fc4991afea5e8f",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_stage5b4/clinical_safety.py",
+    "sha256": "1c3dc43234a7e35a239ab10b1468f335e1e36999b6ba45450b72b6b33f2f34e0",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_stage4/engineer_features.py",
+    "sha256": "49b59207b272528e70c5325f2aa15a88aa4a8d2a8fd5ff55758a3c767add197f",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_hierarchy/full_preprocessor.joblib",
+    "sha256": "6c8c982215d1eb6f467ac3f1a5e2bd83d593f8f6dda49fdfaa51ef880d470f7a",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_hierarchy/gate__compact__RandomForest.joblib",
+    "sha256": "854802590ddc76ef29cc8110e2b940863e0b2c40dffd96a01bd4c6876a48bcb0",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_hierarchy/compact_preprocessor.joblib",
+    "sha256": "efe4a5979087bbab9f0057da2c3d5940dbd95041b549d85b6f72dafbe19291b8",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_hierarchy/gate__compact__LightGBM.joblib",
+    "sha256": "a30851dee76cec37336ea8854889c2b7239c127398e099a5786f4b552618dfbd",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_hierarchy/gate__full__LogisticRegression.joblib",
+    "sha256": "935e0ce0cbe2c317f6b96c28b17fdcd67e5ba35571240f52478f9f700529bbf8",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_hierarchy/lower__full__SGD.joblib",
+    "sha256": "c7b2c509b4dee059bd3be2a8c755bfa8835ab53216290e17af41334a4d260495",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_hierarchy/upper__full__LogisticRegression.joblib",
+    "sha256": "663048f7fa5bf6b66df01d246e84d19f83c642001913cedab23dddcf97b648e6",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_unified/screen_models.joblib",
+    "sha256": "4b30e6093e8c70d970848c7f4d7c8d0c9d02e80bb446b5e5b0b8916a35a97309",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_unified/ktas_adult_word_char_candidate.joblib",
+    "sha256": "32b6b31c6e1143d2352f9e9b5b02cbaf41bdbc9dded9386b2fe7b8c49363eb10",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_unified/manifest.json",
+    "sha256": "8e25c7b42be288541297f9a83824372818b314c10c7f965d69ad4419e605dab3",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_unified/unified.py",
+    "sha256": "9f297191b81be479d3a6ff40deeba92e90a7890491df5ad31dfda2ece34b3ee9",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_unified/candidate_manifest.json",
+    "sha256": "004d15979ca55698a0b984e5c0cc84fea661f3c4f0fa995920acb9c0b2f51fac",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_unified/screen_training.json",
+    "sha256": "3b54e4ddc06f89ba39986bbf10d6f1d59f98481814c8531b4664a836293f8375",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_stage5b3/clinical_nlp.py",
+    "sha256": "822eacfdb9c1bc02a8709f8f1e8ed869fd2952c574fc9887f28c133993e6cd7d",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_stage5b3/refine_vitals.py",
+    "sha256": "d29857871eea65716ead34bad0bfb47d7f7d826a31fb2a12d21c145339c6d6ce",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_stage5b3/prepare_training.py",
+    "sha256": "6f18be82bf4b56ad38f948e75d7a1b3c1c147370cdd7dbd0d99083617000bc79",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_final/final_metrics.json",
+    "sha256": "c6553339a2fd15ba4bdb223b1fe3315a5126a816ed40d44f2cc7f97c1d703b9d",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_final/api.py",
+    "sha256": "8722951d4f24c1e4758a77b8ad6bcc8d0c203b6da7b2e4db0db158699b1a94a3",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_final/evaluate.py",
+    "sha256": "18ab74a42ebafa5c1dcf8aa1ecf08ac7ee4fb0f11068edf0222e8e0afb8895e4",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_final/sample_assessment.json",
+    "sha256": "a1066b055ba5f52d09ed10e9fc4f4883e9f0abad9b95d6f6fb8bdcbe404771b1",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_final/freeze.json",
+    "sha256": "16edbb3c80932738e0736d40c041189b66aecc3ed97feb53047fceaa23f806aa",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_final/README.md",
+    "sha256": "88a8827b7f58e182e7e1b87afe2f3df6df5b15477e1e5740d0fc4991afea5e8f",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_hybrid/ensemble.py",
+    "sha256": "3cffef0cc3ec11bd130f97468f99553a7c90b7ce34588005cfdf96908fbf8b58",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_hybrid/workflow.py",
+    "sha256": "0a8536073069770dc50a826408ed5f40218af4db1fbb6c4d58eddbeae7808f21",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_hybrid/ensemble.joblib",
+    "sha256": "03b8891e05b6899769aa75dffb96a05d2aa3c473214dfbae330b894f66e438a5",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_refinement/no_history_upper_calibrators.joblib",
+    "sha256": "88bff6253e01efd264e344460b5e62a8d6c677c24a123ef594c794b5ed205659",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_refinement/no_history_lower_calibrators.joblib",
+    "sha256": "da3080fd050b850d237ffe46d655b7d01d7ea67bb005e8caec099a3a34fc7589",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/triage/epiload_refinement/gate__full__lr_rare2.joblib",
+    "sha256": "cec584697b6bd306f5833db454cbe47338e084c9038b3e25a3843d9d62b20805",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/environment.json",
+    "sha256": "40812e3a2dba424e31a902780d40e92edf7f402c7b017982b58d5f07ec9908db",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/README.md",
+    "sha256": "93abff04fd733f3f9de2b21874b7e01c2ecc1bda17cd5f828526b0b786e95ccf",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/warning/refine.py",
+    "sha256": "e721db350dcac223d3ee1d827a164280429ffc4e38369b4a54e2a70a7b46d1fa",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/models/train_departments.py",
+    "sha256": "8fcec540d3ec83522c1eafb1e6aa01c4df15d8968a63fda391096f4f5afd731f",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/models/results/icu_forecast.joblib",
+    "sha256": "58cef6d82a76705b59cbc8e45b8d0969e2e15ed2949d2a689d1ccf89ca1a89fa",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/models/results/general_forecast.joblib",
+    "sha256": "50dcd34d5acf0c860ec57f9ce37640ef22eb6391125081611a23dd173c85bb33",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/models/results/general_warnings.joblib",
+    "sha256": "c269b5e0b5179970945a9e5b612bd80d94fd31a894f82b79ac1e2736ec13c573",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/models/results/icu_warnings.joblib",
+    "sha256": "7a51f97f38ff216a1b6b8dfb9618fee872a9127b7dcb833b02b18a92fba69aa7",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/warning/results/icu_90_refinement.joblib",
+    "sha256": "c8214d25f77506925cba0643794ed2be295d8eb1925c516a84be52ff05b170ae",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/warning/results/general_90_refinement.joblib",
+    "sha256": "b857bddc73066aefdc12217e57e44297810ca92ecfe7d806cdfb4ea5b937f7c5",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/dataset/epiload_model3_dataset_v1/sources.csv",
+    "sha256": "2957e4cbda2d60b517160f9331149401686af8b4839e6857aa09fe596d2e67c1",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/dataset/epiload_model3_dataset_v1/hospitals.csv",
+    "sha256": "44d97a5d7c34441a84d71e5d10b654639dd8ea2202877a99806274a73210164c",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/dataset/epiload_model3_dataset_v1/model2_history.csv",
+    "sha256": "53f39a9bab966cfe6d4499490baac67c492fc6cc5ff04b953f380ac2982231c1",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/dataset/epiload_model3_dataset_v1/decision_resources.csv",
+    "sha256": "deaf43f29f69fcd6c875ea9292079b591578d86bd5e469d36a6c6cad9cea84a2",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/dataset/epiload_model3_dataset_v1/hospital_capacity.csv",
+    "sha256": "daebabdf2a3b6436f824d1753d955200ef06e0b626110676abb357b4ecef8db7",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/dataset/epiload_model3_dataset_v1/scenario_routes.csv",
+    "sha256": "8176347565cd802f4381b2618b6f94a02d64cfcaa33caa12ff131d6fe2c0964e",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/dataset/epiload_model3_dataset_v1/ambulances.csv",
+    "sha256": "c83859f2fdeb180504490fcbefa237ebb563d7064cd0c85933ea383a17c573d4",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/dataset/epiload_model3_dataset_v1/decision_capacity.csv",
+    "sha256": "328dc0554aca3829bcbb8c45b16598ea2749639e92677c9d9d1e0df4b7d11394",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/dataset/epiload_model3_dataset_v1/hospital_capabilities.csv",
+    "sha256": "83d154a3ff3bb4b1d9189b681ca7f85e746a394be4228257494a8bf7b0c6b5ff",
+    "original_archive_match": true
+  },
+  {
+    "file": "vendor/coordination/dataset/epiload_model3_dataset_v1/README.md",
+    "sha256": "c39c40735905af9320bf22083ee809c775aaa41f9ada6f5ddb5c17d10e5b6235",
+    "original_archive_match": true
+  }
+]

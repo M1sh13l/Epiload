@@ -1,0 +1,21 @@
+# Local production-like stack: PostgreSQL 16 + EpiLoad.  docker compose up --build  ->  http://localhost:8000
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: epiload
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: epiload
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U epiload"], interval: 5s, retries: 20}
+  app:
+    build: .
+    depends_on: {db: {condition: service_healthy}}
+    environment:
+      DATABASE_URL: postgresql://epiload:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/epiload
+      EPILOAD_ADMIN_PASSWORD: ${EPILOAD_ADMIN_PASSWORD:?Set EPILOAD_ADMIN_PASSWORD}
+      EPILOAD_DEMO_PASSWORD: ${EPILOAD_DEMO_PASSWORD:?Set EPILOAD_DEMO_PASSWORD}
+      EPILOAD_TIMEZONE: Asia/Riyadh
+    ports: ["127.0.0.1:8000:8000"]
+volumes:
+  pgdata:

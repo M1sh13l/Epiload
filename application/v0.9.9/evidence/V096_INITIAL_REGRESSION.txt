@@ -1,0 +1,518 @@
+............................................F........................... [ 60%]
+FFF.....F......F..F............................                          [100%]
+=================================== FAILURES ===================================
+_____________________ test_full_lifecycle_admitted_patient _____________________
+
+api = <conftest.Api object at 0x7f897d888830>
+
+    def test_full_lifecycle_admitted_patient(api):
+        O0 = api.inv("JED06")
+        ed0=api.req("GET","/forecasts/JED06/ed","jed06-manager")["live"]
+        pid, aid, a = api.patient()
+        ed1=api.req("GET","/forecasts/JED06/ed","jed06-manager")["live"]
+        assert ed1["tracked_waiting"] == ed0["tracked_waiting"]+1
+        api.req("POST",f"/patients/{pid}/ed-action","jed02-nurse",{"action":"assign"},403)
+        if ed1["available"] > 0:
+            api.req("POST",f"/patients/{pid}/ed-action","jed06-nurse",{"action":"assign"})
+            api.req("POST",f"/patients/{pid}/ed-action","jed06-nurse",{"action":"assign"},409)
+            assert api.req("GET","/forecasts/JED06/ed","jed06-manager")["live"]["occupied"] == ed0["occupied"]+1
+        else:
+            api.req("POST",f"/patients/{pid}/ed-action","jed06-nurse",{"action":"assign"},409)
+        assert a["suggested_level"] in (1, 2, 3, 4, 5)
+        api.req("GET", f"/patients/{pid}/candidates", "jed06-coordinator", status=409)  # no clearance yet
+        api.confirm(pid, aid)
+        api.req("POST", f"/patients/{pid}/admit", "jed06-clinician", NEEDS)
+        assert delta(O0, api.inv("JED06")) == {"g_occ": 1, "g_av": -1}
+        assert api.req("GET",f"/patients/{pid}","jed06-nurse")["ed_encounter"] is None
+        ed2=api.req("GET","/forecasts/JED06/ed","jed06-manager")["live"]
+        assert ed2 == ed0
+        scheduler.tick()
+        f=api.req("GET","/forecasts/JED06","jed06-manager")
+        assert len(f["general"]["forecast"]["daily"])==7
+        api.clear(pid, aid)
+        cands = _internal_candidates(pid)
+        elig = [c for c in cands if c["eligible"]]
+        assert elig and all(c["id"] != "JED06" for c in cands)
+        assert [c["id"] for c in api.req("GET", f"/patients/{pid}/candidates", "jed06-coordinator")] == [c["id"] for c in cands]
+        assert [c["score"] for c in elig] == sorted(c["score"] for c in elig)
+        for c in elig:
+            assert abs(c["score"] - (c["minutes"] + max(0, c["peak"] - c["threshold"]))) < 0.02
+        dest = elig[0]["id"]; dco, dcl = dest.lower() + "-coordinator", dest.lower() + "-clinician"
+        D0, O1 = api.inv(dest), api.inv("JED06")
+        tid = api.req("POST", f"/patients/{pid}/transfer", "jed06-coordinator", {"destination": dest})["id"]
+        assert delta(D0, api.inv(dest)) == {} and delta(O1, api.inv("JED06")) == {}  # request reserves nothing
+        api.req("POST", f"/patients/{pid}/transfer", "jed06-coordinator", {"destination": dest}, 409)
+        api.act(tid, "accept", "jed06-coordinator", 403)
+        api.act(tid, "accept", dco, 409)  # v0.8: clinical acceptance by the receiving physician comes first
+        api.act(tid, "clinical_accept", dco, 403)
+        api.act(tid, "clinical_accept", dcl)
+        t = api.act(tid, "accept", dco)
+        assert t["reserved_until"] and t["bed"] and t["state"] == "accepted"
+        assert delta(D0, api.inv(dest)) == {"g_res": 1, "g_av": -1}
+        assert delta(O1, api.inv("JED06")) == {}  # the ambulance is reserved by the dispatcher, not at acceptance
+        r = api.act(tid, "depart", "jed06-coordinator", 409)  # requirements unmet
+        assert "Ambulance and crew are not assigned" in r["detail"] and "recheck" in r["detail"]
+        api.act(tid, "clinical_recheck", "jed06-coordinator", 403, recheck=True)
+        api.prepare(tid, "JED06")
+        assert delta(O1, api.inv("JED06")) == {"amb": -1}
+        api.act(tid, "depart", "jed06-transport")
+        bb = api.req("GET", "/bed-board", "jed06-bed-manager")
+        assert bb["cleaning"]  # the vacated bed waits for cleaning before reuse
+        for b in bb["cleaning"]:
+            api.req("POST", f"/beds/{b['id']}/ready", "jed06-bed-manager")
+        assert delta(O1, api.inv("JED06")) == {"g_occ": -1, "g_av": 1, "amb": -1}
+        api.act(tid, "depart", "jed06-coordinator", 409)
+        api.act(tid, "arrive", dco, 422)  # identity and handover must be confirmed
+        api.arrive(tid, dco)
+        assert delta(D0, api.inv(dest)) == {"g_occ": 1, "g_av": -1}
+        api.arrive(tid, dco, 409)
+        api.act(tid, "return", dco, 403)
+        api.act(tid, "return", "jed06-dispatcher")
+        assert "amb" not in delta(O1, api.inv("JED06"))
+        api.act(tid, "return", "jed06-dispatcher", 409)
+        assert api.req("GET", f"/patients/{pid}", "jed06-clinician")["transferred_out"]  # v0.7: origin keeps a read-only transfer record
+        api.req("GET", f"/patients/{pid}/chart", "jed06-clinician", status=403)  # but not the chart
+        detail = api.req("GET", f"/patients/{pid}", dcl)
+>       assert [x["start_reason"] for x in detail["allocations"]] == ["admission", "transfer_in"]
+E       AssertionError: assert ['transfer_in'] == ['admission', 'transfer_in']
+E         
+E         At index 0 diff: 'transfer_in' != 'admission'
+E         Right contains one more item: 'transfer_in'
+E         
+E         Full diff:
+E           [
+E         -     'admission',
+E               'transfer_in',
+E           ]
+
+tests/test_platform.py:190: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-14 09:11:28,123 INFO httpx: HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,141 INFO httpx: HTTP Request: GET http://testserver/api/forecasts/JED06/ed "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,149 INFO httpx: HTTP Request: POST http://testserver/api/patients "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,218 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f43b33a752/assess "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,234 INFO httpx: HTTP Request: GET http://testserver/api/forecasts/JED06/ed "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,238 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f43b33a752/ed-action "HTTP/1.1 403 Forbidden"
+2026-12-14 09:11:28,247 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f43b33a752/ed-action "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,253 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f43b33a752/ed-action "HTTP/1.1 409 Conflict"
+2026-12-14 09:11:28,275 INFO httpx: HTTP Request: GET http://testserver/api/forecasts/JED06/ed "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,280 INFO httpx: HTTP Request: GET http://testserver/api/patients/P-f43b33a752/candidates "HTTP/1.1 409 Conflict"
+2026-12-14 09:11:28,287 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f43b33a752/confirm "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,313 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f43b33a752/admit "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,398 INFO httpx: HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,406 INFO httpx: HTTP Request: GET http://testserver/api/patients/P-f43b33a752 "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,420 INFO httpx: HTTP Request: GET http://testserver/api/forecasts/JED06/ed "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,519 INFO httpx: HTTP Request: GET http://testserver/api/forecasts/JED06 "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,527 INFO httpx: HTTP Request: GET http://testserver/api/patients/P-f43b33a752/transfer-review "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,535 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f43b33a752/transfer-review "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,542 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f43b33a752/transfer-review/nurse "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,552 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f43b33a752/clear "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,672 INFO httpx: HTTP Request: GET http://testserver/api/patients/P-f43b33a752/candidates "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,765 INFO httpx: HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,848 INFO httpx: HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,910 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f43b33a752/transfer "HTTP/1.1 200 OK"
+2026-12-14 09:11:28,989 INFO httpx: HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,073 INFO httpx: HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,080 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f43b33a752/transfer "HTTP/1.1 409 Conflict"
+2026-12-14 09:11:29,085 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 403 Forbidden"
+2026-12-14 09:11:29,090 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 409 Conflict"
+2026-12-14 09:11:29,095 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 403 Forbidden"
+2026-12-14 09:11:29,105 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,133 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,212 INFO httpx: HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,292 INFO httpx: HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,301 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 409 Conflict"
+2026-12-14 09:11:29,306 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 403 Forbidden"
+2026-12-14 09:11:29,327 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,358 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,365 INFO httpx: HTTP Request: POST http://testserver/api/transfer-tasks/5/done "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,372 INFO httpx: HTTP Request: POST http://testserver/api/transfer-tasks/6/done "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,378 INFO httpx: HTTP Request: POST http://testserver/api/transfer-tasks/7/done "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,386 INFO httpx: HTTP Request: POST http://testserver/api/transfer-tasks/8/done "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,403 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,481 INFO httpx: HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,505 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,516 INFO httpx: HTTP Request: GET http://testserver/api/bed-board "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,529 INFO httpx: HTTP Request: POST http://testserver/api/beds/1499/ready "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,612 INFO httpx: HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,618 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 409 Conflict"
+2026-12-14 09:11:29,624 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 422 Unprocessable Entity"
+2026-12-14 09:11:29,647 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,731 INFO httpx: HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,737 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 409 Conflict"
+2026-12-14 09:11:29,741 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 403 Forbidden"
+2026-12-14 09:11:29,752 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,831 INFO httpx: HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,836 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 409 Conflict"
+2026-12-14 09:11:29,844 INFO httpx: HTTP Request: GET http://testserver/api/patients/P-f43b33a752 "HTTP/1.1 200 OK"
+2026-12-14 09:11:29,849 INFO httpx: HTTP Request: GET http://testserver/api/patients/P-f43b33a752/chart "HTTP/1.1 403 Forbidden"
+2026-12-14 09:11:29,860 INFO httpx: HTTP Request: GET http://testserver/api/patients/P-f43b33a752 "HTTP/1.1 200 OK"
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/forecasts/JED06/ed "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f43b33a752/assess "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/forecasts/JED06/ed "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f43b33a752/ed-action "HTTP/1.1 403 Forbidden"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f43b33a752/ed-action "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f43b33a752/ed-action "HTTP/1.1 409 Conflict"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/forecasts/JED06/ed "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/patients/P-f43b33a752/candidates "HTTP/1.1 409 Conflict"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f43b33a752/confirm "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f43b33a752/admit "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/patients/P-f43b33a752 "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/forecasts/JED06/ed "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/forecasts/JED06 "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/patients/P-f43b33a752/transfer-review "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f43b33a752/transfer-review "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f43b33a752/transfer-review/nurse "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f43b33a752/clear "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/patients/P-f43b33a752/candidates "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f43b33a752/transfer "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f43b33a752/transfer "HTTP/1.1 409 Conflict"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 403 Forbidden"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 409 Conflict"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 403 Forbidden"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 409 Conflict"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 403 Forbidden"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfer-tasks/5/done "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfer-tasks/6/done "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfer-tasks/7/done "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfer-tasks/8/done "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/bed-board "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/beds/1499/ready "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 409 Conflict"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 422 Unprocessable Entity"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 409 Conflict"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 403 Forbidden"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/network "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-3c0e73e05b/action "HTTP/1.1 409 Conflict"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/patients/P-f43b33a752 "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/patients/P-f43b33a752/chart "HTTP/1.1 403 Forbidden"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/patients/P-f43b33a752 "HTTP/1.1 200 OK"
+_____ test_pregnancy_blocks_teratogenic_orders_and_needs_obstetric_review ______
+
+api = <conftest.Api object at 0x7f897d888830>
+
+    def test_pregnancy_blocks_teratogenic_orders_and_needs_obstetric_review(api):
+        pid = _admitted(api)
+        with transaction() as s:
+            p = s.get(Patient, pid); p.sex, p.pregnancy_status, p.gestation_weeks = "Female", "pregnant", 28
+        order = {"drug": "Atorvastatin", "dose": "20 mg", "route": "PO", "frequency_hours": 24}
+        r = api.req("POST", f"/patients/{pid}/med-orders", "jed06-clinician", order, 409)
+        api.req("POST", f"/patients/{pid}/med-orders", "jed06-clinician", {**order, "drug": "Ibuprofen"}, 409)  # NSAID from 20 weeks
+        api.req("POST", f"/patients/{pid}/med-orders", "jed06-clinician", {**order, "pregnancy_override_reason": "Discussed with obstetrics; benefit outweighs risk"})
+        api.req("POST", f"/patients/{pid}/med-orders", "jed06-clinician", {**order, "drug": "Paracetamol", "dose": "1 g", "frequency_hours": 6})
+>       chart = api.req("GET", f"/patients/{pid}/chart", "jed06-nurse")["patient"]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v05.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7f897d888830>, method = 'GET'
+path = '/patients/P-0d9da03dc1/chart', who = 'jed06-nurse', data = None
+status = 200
+
+    def req(self, method, path, who=None, data=None, status=200):
+        r = self.c.request(method, "/api" + path, headers=self.h(who), json=data)
+>       assert r.status_code == status, f"{method} {path} as {who}: expected {status}, got {r.status_code}: {r.text}"
+E       AssertionError: GET /patients/P-0d9da03dc1/chart as jed06-nurse: expected 200, got 403: {"detail":"Patient is not assigned to your care; contact the charge nurse"}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests/conftest.py:45: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-14 09:11:42,818 INFO httpx: HTTP Request: GET http://testserver/api/ward/board?scope=ward "HTTP/1.1 200 OK"
+2026-12-14 09:11:42,830 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/med-orders "HTTP/1.1 409 Conflict"
+2026-12-14 09:11:42,835 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/med-orders "HTTP/1.1 409 Conflict"
+2026-12-14 09:11:42,840 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/med-orders "HTTP/1.1 200 OK"
+2026-12-14 09:11:42,846 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/med-orders "HTTP/1.1 200 OK"
+2026-12-14 09:11:42,850 INFO httpx: HTTP Request: GET http://testserver/api/patients/P-0d9da03dc1/chart "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/ward/board?scope=ward "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/med-orders "HTTP/1.1 409 Conflict"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/med-orders "HTTP/1.1 409 Conflict"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/med-orders "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/med-orders "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/patients/P-0d9da03dc1/chart "HTTP/1.1 403 Forbidden"
+_______________________ test_progress_notes_and_incident _______________________
+
+api = <conftest.Api object at 0x7f897d888830>
+
+    def test_progress_notes_and_incident(api):
+        pid = _admitted(api)
+        api.req("POST", f"/patients/{pid}/notes", "jed06-nurse", {"sections": {"A": "Gave paracetamol"}}, 422)  # Data required
+>       n = api.req("POST", f"/patients/{pid}/notes", "jed06-nurse", {"format": "dar", "sections": {"D": "Patient found on floor beside bed at 02:10, alert, no visible injury.",
+                    "A": "Assisted to bed, vitals checked, physician informed.", "R": "Settled, bed rails up, falls bundle in place."},
+                    "incident": True, "incident_type": "fall"})
+
+tests/test_v05.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7f897d888830>, method = 'POST'
+path = '/patients/P-0d9da03dc1/notes', who = 'jed06-nurse'
+data = {'format': 'dar', 'incident': True, 'incident_type': 'fall', 'sections': {'A': 'Assisted to bed, vitals checked, physi... found on floor beside bed at 02:10, alert, no visible injury.', 'R': 'Settled, bed rails up, falls bundle in place.'}}
+status = 200
+
+    def req(self, method, path, who=None, data=None, status=200):
+        r = self.c.request(method, "/api" + path, headers=self.h(who), json=data)
+>       assert r.status_code == status, f"{method} {path} as {who}: expected {status}, got {r.status_code}: {r.text}"
+E       AssertionError: POST /patients/P-0d9da03dc1/notes as jed06-nurse: expected 200, got 403: {"detail":"Patient is not assigned to your care; contact the charge nurse"}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests/conftest.py:45: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-14 09:11:43,315 INFO httpx: HTTP Request: GET http://testserver/api/ward/board?scope=ward "HTTP/1.1 200 OK"
+2026-12-14 09:11:43,326 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/notes "HTTP/1.1 422 Unprocessable Entity"
+2026-12-14 09:11:43,331 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/notes "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/ward/board?scope=ward "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/notes "HTTP/1.1 422 Unprocessable Entity"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/notes "HTTP/1.1 403 Forbidden"
+___________________________ test_care_team_messages ____________________________
+
+api = <conftest.Api object at 0x7f897d888830>
+
+    def test_care_team_messages(api):
+        pid = _admitted(api)
+>       m = api.req("POST", f"/patients/{pid}/messages", "jed06-nurse", {"body": "BP 88/50 after furosemide, please review", "priority": "urgent"})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v05.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7f897d888830>, method = 'POST'
+path = '/patients/P-0d9da03dc1/messages', who = 'jed06-nurse'
+data = {'body': 'BP 88/50 after furosemide, please review', 'priority': 'urgent'}
+status = 200
+
+    def req(self, method, path, who=None, data=None, status=200):
+        r = self.c.request(method, "/api" + path, headers=self.h(who), json=data)
+>       assert r.status_code == status, f"{method} {path} as {who}: expected {status}, got {r.status_code}: {r.text}"
+E       AssertionError: POST /patients/P-0d9da03dc1/messages as jed06-nurse: expected 200, got 403: {"detail":"Patient is not assigned to your care; contact the charge nurse"}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests/conftest.py:45: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-14 09:11:43,475 INFO httpx: HTTP Request: GET http://testserver/api/ward/board?scope=ward "HTTP/1.1 200 OK"
+2026-12-14 09:11:43,484 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/messages "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/ward/board?scope=ward "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/messages "HTTP/1.1 403 Forbidden"
+___________________ test_physician_my_patients_and_care_plan ___________________
+
+api = <conftest.Api object at 0x7f897d888830>
+
+    def test_physician_my_patients_and_care_plan(api):
+        mine = api.req("GET", "/ward/board?scope=mine", "jed06-clinician")
+        # own attending patients, plus (v0.7 cross-cover) patients of off-duty colleagues, which are marked "covering"
+        assert mine["patients"] and all(p["attending_staff_id"] == _sid("jed06-clinician") or p["covering"] for p in mine["patients"])
+        assert any(p["attending_staff_id"] == _sid("jed06-clinician") for p in mine["patients"])
+        pid = next(p["id"] for p in mine["patients"] if p["attending_staff_id"] == _sid("jed06-clinician"))
+        plan = api.req("POST", f"/patients/{pid}/care-plans", "jed06-clinician", {"problem": "Community-acquired pneumonia", "goal": "SpO2 ≥ 94% on room air",
+            "instructions": [{"text": "Encourage deep breathing and incentive spirometry", "every_hours": 4}, {"text": "Strict fluid balance chart"}]})
+        api.req("POST", f"/patients/{pid}/care-plans", "jed06-nurse", {"problem": "x x x", "instructions": [{"text": "abc"}]}, status=403)
+        task = plan["instructions"][0]["task"]
+        assert task and task["status"] == "new"
+>       api.req("POST", f"/orders/{task['id']}/complete", "jed06-nurse")
+
+tests/test_v06.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7f897d888830>, method = 'POST'
+path = '/orders/4735/complete', who = 'jed06-nurse', data = None, status = 200
+
+    def req(self, method, path, who=None, data=None, status=200):
+        r = self.c.request(method, "/api" + path, headers=self.h(who), json=data)
+>       assert r.status_code == status, f"{method} {path} as {who}: expected {status}, got {r.status_code}: {r.text}"
+E       AssertionError: POST /orders/4735/complete as jed06-nurse: expected 200, got 403: {"detail":"Patient is not assigned to your care; contact the charge nurse"}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests/conftest.py:45: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-14 09:11:50,022 INFO httpx: HTTP Request: GET http://testserver/api/ward/board?scope=mine "HTTP/1.1 200 OK"
+2026-12-14 09:11:50,081 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-cc28f9bab9/care-plans "HTTP/1.1 200 OK"
+2026-12-14 09:11:50,085 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-cc28f9bab9/care-plans "HTTP/1.1 403 Forbidden"
+2026-12-14 09:11:50,093 INFO httpx: HTTP Request: POST http://testserver/api/orders/4735/complete "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/ward/board?scope=mine "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-cc28f9bab9/care-plans "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-cc28f9bab9/care-plans "HTTP/1.1 403 Forbidden"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/orders/4735/complete "HTTP/1.1 403 Forbidden"
+______________________________ test_note_formats _______________________________
+
+api = <conftest.Api object at 0x7f897d888830>
+
+    def test_note_formats(api):
+        pid = api.req("GET", "/ward/board?scope=ward", "jed06-nurse")["patients"][0]["id"]
+>       api.req("POST", f"/patients/{pid}/notes", "jed06-nurse", {"format": "narrative", "sections": {"N": "Patient slept well overnight, no complaints, observations stable."}})
+
+tests/test_v07.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7f897d888830>, method = 'POST'
+path = '/patients/P-0d9da03dc1/notes', who = 'jed06-nurse'
+data = {'format': 'narrative', 'sections': {'N': 'Patient slept well overnight, no complaints, observations stable.'}}
+status = 200
+
+    def req(self, method, path, who=None, data=None, status=200):
+        r = self.c.request(method, "/api" + path, headers=self.h(who), json=data)
+>       assert r.status_code == status, f"{method} {path} as {who}: expected {status}, got {r.status_code}: {r.text}"
+E       AssertionError: POST /patients/P-0d9da03dc1/notes as jed06-nurse: expected 200, got 403: {"detail":"Patient is not assigned to your care; contact the charge nurse"}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests/conftest.py:45: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-14 09:11:51,282 INFO httpx: HTTP Request: GET http://testserver/api/ward/board?scope=ward "HTTP/1.1 200 OK"
+2026-12-14 09:11:51,289 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/notes "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/ward/board?scope=ward "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-0d9da03dc1/notes "HTTP/1.1 403 Forbidden"
+_______________ test_patient_list_all_and_transferred_out_record _______________
+
+api = <conftest.Api object at 0x7f897d888830>
+
+    def test_patient_list_all_and_transferred_out_record(api):
+        allp = api.req("GET", "/patients?status=all&include_census=true&limit=1000&scope=unit", "jed06-nurse")
+        assert {p["status"] for p in allp["patients"]} >= {"admitted", "waiting"}
+        assert all(p["department_kind"]=="general" for p in allp["patients"] if p["status"]=="admitted")
+        mine=api.req("GET","/patients?status=all&include_census=true&limit=1000","jed06-nurse")
+        with transaction() as s:
+            from epiload.tables import Account,Patient
+            sid=s.get(Account,"jed06-nurse").staff_id
+            assert all(s.get(Patient,p["id"]).assigned_staff_id==sid for p in mine["patients"] if p["status"]=="admitted")
+        pid, aid, _ = api.patient("jed05-nurse")
+        api.confirm(pid, aid, who="jed05-clinician"); api.clear(pid, aid, who="jed05-clinician")
+        dest = next(c for c in api.req("GET", f"/patients/{pid}/candidates", "jed05-coordinator") if c["eligible"])
+        api.req("POST", f"/patients/{pid}/transfer", "jed05-coordinator", {"destination": dest["id"]})
+        t = next(x for x in api.req("GET", "/transfers?direction=outgoing", "jed05-coordinator") if x["patient_id"] == pid)
+        rc = f"{dest['id'].lower()}-coordinator"
+        api.receive(t["id"], dest["id"])
+        api.prepare(t["id"], "JED05")
+        api.act(t["id"], "depart", "jed05-coordinator")
+        api.arrive(t["id"], rc)
+>       v = api.req("GET", f"/patients/{pid}", "jed05-nurse")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_v07.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7f897d888830>, method = 'GET'
+path = '/patients/P-f9d908e006', who = 'jed05-nurse', data = None, status = 200
+
+    def req(self, method, path, who=None, data=None, status=200):
+        r = self.c.request(method, "/api" + path, headers=self.h(who), json=data)
+>       assert r.status_code == status, f"{method} {path} as {who}: expected {status}, got {r.status_code}: {r.text}"
+E       AssertionError: GET /patients/P-f9d908e006 as jed05-nurse: expected 200, got 403: {"detail":"This patient is no longer in your hospital; use the authorized transfer workspace"}
+E       assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+
+tests/conftest.py:45: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-14 09:11:52,049 INFO httpx: HTTP Request: GET http://testserver/api/patients?status=all&include_census=true&limit=1000&scope=unit "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,149 INFO httpx: HTTP Request: GET http://testserver/api/patients?status=all&include_census=true&limit=1000 "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,159 INFO httpx: HTTP Request: POST http://testserver/api/patients "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,230 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f9d908e006/assess "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,236 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f9d908e006/confirm "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,242 INFO httpx: HTTP Request: GET http://testserver/api/patients/P-f9d908e006/transfer-review "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,248 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f9d908e006/transfer-review "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,255 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f9d908e006/transfer-review/nurse "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,262 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f9d908e006/clear "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,316 INFO httpx: HTTP Request: GET http://testserver/api/patients/P-f9d908e006/candidates "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,373 INFO httpx: HTTP Request: POST http://testserver/api/patients/P-f9d908e006/transfer "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,383 INFO httpx: HTTP Request: GET http://testserver/api/transfers?direction=outgoing "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,393 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-7f90dd3369/action "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,422 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-7f90dd3369/action "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,550 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,571 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-7f90dd3369/action "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,609 INFO httpx: HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,616 INFO httpx: HTTP Request: POST http://testserver/api/transfer-tasks/25/done "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,745 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,751 INFO httpx: HTTP Request: POST http://testserver/api/transfer-tasks/26/done "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,882 INFO httpx: HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,888 INFO httpx: HTTP Request: POST http://testserver/api/transfer-tasks/27/done "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,894 INFO httpx: HTTP Request: POST http://testserver/api/transfer-tasks/28/done "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,912 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-7f90dd3369/action "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,930 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-7f90dd3369/action "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,951 INFO httpx: HTTP Request: POST http://testserver/api/transfers/TR-7f90dd3369/action "HTTP/1.1 200 OK"
+2026-12-14 09:11:52,954 INFO httpx: HTTP Request: GET http://testserver/api/patients/P-f9d908e006 "HTTP/1.1 403 Forbidden"
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/patients?status=all&include_census=true&limit=1000&scope=unit "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/patients?status=all&include_census=true&limit=1000 "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f9d908e006/assess "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f9d908e006/confirm "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/patients/P-f9d908e006/transfer-review "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f9d908e006/transfer-review "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f9d908e006/transfer-review/nurse "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f9d908e006/clear "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/patients/P-f9d908e006/candidates "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/patients/P-f9d908e006/transfer "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/transfers?direction=outgoing "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-7f90dd3369/action "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-7f90dd3369/action "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-7f90dd3369/action "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/transfer-center "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfer-tasks/25/done "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfer-tasks/26/done "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/auth/login "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfer-tasks/27/done "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfer-tasks/28/done "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-7f90dd3369/action "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-7f90dd3369/action "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/transfers/TR-7f90dd3369/action "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/patients/P-f9d908e006 "HTTP/1.1 403 Forbidden"
+=========================== short test summary info ============================
+FAILED tests/test_platform.py::test_full_lifecycle_admitted_patient - AssertionError: assert ['transfer_in'] == ['admission', 'transfer_in']
+  
+  At index 0 diff: 'transfer_in' != 'admission'
+  Right contains one more item: 'transfer_in'
+  
+  Full diff:
+    [
+  -     'admission',
+        'transfer_in',
+    ]
+FAILED tests/test_v05.py::test_pregnancy_blocks_teratogenic_orders_and_needs_obstetric_review - AssertionError: GET /patients/P-0d9da03dc1/chart as jed06-nurse: expected 200, got 403: {"detail":"Patient is not assigned to your care; contact the charge nurse"}
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_v05.py::test_progress_notes_and_incident - AssertionError: POST /patients/P-0d9da03dc1/notes as jed06-nurse: expected 200, got 403: {"detail":"Patient is not assigned to your care; contact the charge nurse"}
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_v05.py::test_care_team_messages - AssertionError: POST /patients/P-0d9da03dc1/messages as jed06-nurse: expected 200, got 403: {"detail":"Patient is not assigned to your care; contact the charge nurse"}
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_v06.py::test_physician_my_patients_and_care_plan - AssertionError: POST /orders/4735/complete as jed06-nurse: expected 200, got 403: {"detail":"Patient is not assigned to your care; contact the charge nurse"}
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_v07.py::test_note_formats - AssertionError: POST /patients/P-0d9da03dc1/notes as jed06-nurse: expected 200, got 403: {"detail":"Patient is not assigned to your care; contact the charge nurse"}
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+FAILED tests/test_v07.py::test_patient_list_all_and_transferred_out_record - AssertionError: GET /patients/P-f9d908e006 as jed05-nurse: expected 200, got 403: {"detail":"This patient is no longer in your hospital; use the authorized transfer workspace"}
+assert 403 == 200
+ +  where 403 = <Response [403 Forbidden]>.status_code
+7 failed, 112 passed in 88.89s (0:01:28)

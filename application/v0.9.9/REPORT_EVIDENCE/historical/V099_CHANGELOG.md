@@ -1,0 +1,12 @@
+# v0.9.9 — Consolidated scope-freeze candidate
+- Patient registration preserves missing allergies as unknown; explicit NKDA remains possible. No retrospective rewrite of historic values.
+- Migration 0012 makes oxygen support nullable; missing triage oxygen no longer records room air or yields a complete NEWS2 total. Downgrade refuses to coerce NULL to false; recover using pre-upgrade backup.
+- Selected model inference failure records deterministic safety screen with no predicted level or scores, requires human review; validation and safety-screen failures still fail closed. No retraining or changed successful inference calculations.
+- Transfer preparation mutation checks clinical unit and origin nurse chart assignment. Test fixture explicitly assigns nurse; no automatic operational assignment introduced. UI task-button gating remains to be aligned.
+- Staff roster read permissions, unit/nursing scope and contact-field minimization; no patient IDs in layout and equipment inventory. Existing clinical charts retain authorized linkage.
+- Outpatient consultation write restricted to assigned physician or consultant coverage; UI mirrors this rule.
+- Alert ordering prioritizes open critical/high conditions; duplicate or closed acknowledgments denied; acknowledgement is not resolution.
+- Network totals exclude stale headroom; ED forecast page displays zero-space operational advisory, not a new model or clinical threshold.
+- Shared bed disabled opacity, sidebar wrapping, exact footer version, manual clinician review label corrected.
+- Targeted verifier updated with bounded Ward loading, bed opacity and identity checks; single Windows procedure added. Browser and build not executed here.
+- Scope freeze: no new planned role activated, no model replacement, no architecture redesign. Full laboratory lifecycle, dedicated registration/ED roles and broader outbreak functions not implemented in this increment.

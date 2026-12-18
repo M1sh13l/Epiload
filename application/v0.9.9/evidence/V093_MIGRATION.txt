@@ -1,0 +1,8 @@
+Before {'hospital': 7, 'patient': 2015, 'bed': 2477, 'ed_flow_snapshot': 147, 'account': 100} revision 0008
+Known operational demo employees linked: 42
+Existing ED waiting records cutover: 36
+Second cutover: 0
+After: {'hospital': 7, 'patient': 2015, 'bed': 2477, 'ed_flow_snapshot': 147, 'account': 100} revision 0009
+All 100 accounts valid; no duplicate staff links; encounters 36
+Foreign key check: []
+Downgrade schema verified (disposable DB); old patient/bed/history counts preserved.

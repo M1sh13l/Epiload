@@ -1,0 +1,33 @@
+{
+  "version": "model1-research-1.0",
+  "threshold": 0.10883799825406225,
+  "upper_threshold": 0.5,
+  "lower": "argmax",
+  "confidence_review_cutoff": 0.6,
+  "partition": "final_test",
+  "targets": {
+    "high_recall": 0.9,
+    "l1_capture": 0.95,
+    "alert_rate_max": 0.5
+  },
+  "hashes": {
+    "epiload_hybrid/ensemble.joblib": "03b8891e05b6899769aa75dffb96a05d2aa3c473214dfbae330b894f66e438a5",
+    "epiload_hybrid/workflow.py": "0a8536073069770dc50a826408ed5f40218af4db1fbb6c4d58eddbeae7808f21",
+    "epiload_hybrid/ensemble.py": "3cffef0cc3ec11bd130f97468f99553a7c90b7ce34588005cfdf96908fbf8b58",
+    "epiload_stage4/engineer_features.py": "49b59207b272528e70c5325f2aa15a88aa4a8d2a8fd5ff55758a3c767add197f",
+    "epiload_stage5b3/prepare_training.py": "6f18be82bf4b56ad38f948e75d7a1b3c1c147370cdd7dbd0d99083617000bc79",
+    "epiload_stage5b3/refine_vitals.py": "d29857871eea65716ead34bad0bfb47d7f7d826a31fb2a12d21c145339c6d6ce",
+    "epiload_stage5b3/clinical_nlp.py": "822eacfdb9c1bc02a8709f8f1e8ed869fd2952c574fc9887f28c133993e6cd7d",
+    "epiload_stage5b4/clinical_safety.py": "1c3dc43234a7e35a239ab10b1468f335e1e36999b6ba45450b72b6b33f2f34e0",
+    "epiload_hierarchy/compact_preprocessor.joblib": "efe4a5979087bbab9f0057da2c3d5940dbd95041b549d85b6f72dafbe19291b8",
+    "epiload_hierarchy/full_preprocessor.joblib": "6c8c982215d1eb6f467ac3f1a5e2bd83d593f8f6dda49fdfaa51ef880d470f7a",
+    "epiload_hierarchy/gate__compact__LightGBM.joblib": "a30851dee76cec37336ea8854889c2b7239c127398e099a5786f4b552618dfbd",
+    "epiload_hierarchy/gate__compact__RandomForest.joblib": "854802590ddc76ef29cc8110e2b940863e0b2c40dffd96a01bd4c6876a48bcb0",
+    "epiload_hierarchy/gate__full__LogisticRegression.joblib": "935e0ce0cbe2c317f6b96c28b17fdcd67e5ba35571240f52478f9f700529bbf8",
+    "epiload_hierarchy/upper__full__LogisticRegression.joblib": "663048f7fa5bf6b66df01d246e84d19f83c642001913cedab23dddcf97b648e6",
+    "epiload_hierarchy/lower__full__SGD.joblib": "c7b2c509b4dee059bd3be2a8c755bfa8835ab53216290e17af41334a4d260495",
+    "epiload_refinement/gate__full__lr_rare2.joblib": "cec584697b6bd306f5833db454cbe47338e084c9038b3e25a3843d9d62b20805",
+    "epiload_refinement/no_history_upper_calibrators.joblib": "88bff6253e01efd264e344460b5e62a8d6c677c24a123ef594c794b5ed205659",
+    "epiload_refinement/no_history_lower_calibrators.joblib": "da3080fd050b850d237ffe46d655b7d01d7ea67bb005e8caec099a3a34fc7589"
+  }
+}

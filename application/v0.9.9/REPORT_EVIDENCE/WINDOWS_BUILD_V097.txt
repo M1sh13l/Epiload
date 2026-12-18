@@ -1,0 +1,8 @@
+EpiLoad v0.9.7 — Windows frontend build record
+Source: team member Sarah's message on 2026-12-15. Raw terminal log, npm audit JSON and dist directory were not attached. This is reported local execution evidence, not an independently executed build.
+npm ping: PONG 527 ms
+npm ci: 74 packages installed, 75 audited; zero reported vulnerabilities
+TypeScript: tsc -b passed
+Vite v7.3.8: 68 modules transformed; completed in 3.75 s
+Production dist assets generated
+Decision: v0.9.7 frontend build blocker RESOLVED on Windows. No claim of browser acceptance, backend dependency audit, or new v0.9.8 build.

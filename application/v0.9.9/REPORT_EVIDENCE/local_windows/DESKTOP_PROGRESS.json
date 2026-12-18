@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "status": "PASS",
+      "check": "database isolation",
+      "detail": "Consistent source snapshot; fixture accounts only in temporary copy",
+      "account": "setup",
+      "route": "",
+      "state": "",
+      "device": "",
+      "theme": ""
+    },
+    {
+      "status": "PASS",
+      "check": "isolated startup",
+      "detail": "Separate synthetic server ready",
+      "account": "setup",
+      "route": "",
+      "state": "",
+      "device": "",
+      "theme": ""
+    }
+  ],
+  "completed": [
+    "admin",
+    "bed_manager",
+    "charge_nurse",
+    "consultant",
+    "coordinator",
+    "director_of_nursing",
+    "dispatcher",
+    "head_nurse",
+    "manager",
+    "regional",
+    "resident",
+    "resource_officer",
+    "specialist",
+    "staff_nurse",
+    "transport"
+  ]
+}

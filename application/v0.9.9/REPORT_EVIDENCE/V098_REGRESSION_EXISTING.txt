@@ -1,0 +1,6 @@
+........................................................................ [ 51%]
+.....................................................................    [100%]
+141 passed in 172.60s (0:02:52)
+
+exit=0
+Existing 141-test collection, updated v0.9.8 app. New pytest test collected/run separately; subsequent test-harness PG-only safety guard not in this run.
