@@ -1,0 +1,52 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# Frontend
+node_modules/
+dist/
+build/
+coverage/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local database / sensitive exports
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.dump
+
+# Large / unreviewed datasets and model artifacts
+data/raw/
+data/private/
+datasets/raw/
+*.joblib
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.parquet
+
+# Archives and private review bundles require explicit review
+*.zip
+*.7z
+*.rar
