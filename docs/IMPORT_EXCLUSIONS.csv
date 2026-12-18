@@ -1,0 +1,240 @@
+source_or_path,member_or_reason,review_status
+application/v0.9.9/screenshots/08b_transfer_decision.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/11_arrival.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/02_admin_network.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/10b_ready_to_depart.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/19_profile.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/22_assignments.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/10_incoming_request.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/09_model3_ranking.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/26_physician_rota.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/21_head_nurse_home.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/06c_nurse_board.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/12_patient_history.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/01_login.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/25_physician_home.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/06_resources_beds.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/17_my_roster.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/24_guide.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/13b_coordinator_home.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/20_unit_roster.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/08_model1_result.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/14_phone_overview.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/16_nurse_icu_unit.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/06d_care_team.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/README_HISTORICAL.md,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/11b_bed_board.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/18_requests.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/03_admin_system.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/06b_nurse_home.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/07_nurse_intake.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/04_manager_overview.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/05_forecast.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/15_models.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/13_regional_alerts.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/screenshots/23_outpatients.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/evidence/.final_exit,unreviewed format,excluded from reviewed import
+application/v0.9.9/evidence/.frontend_exit,unreviewed format,excluded from reviewed import
+application/v0.9.9/evidence/.lifecycle_exit,unreviewed format,excluded from reviewed import
+application/v0.9.9/evidence/.full_exit,unreviewed format,excluded from reviewed import
+application/v0.9.9/backend/seed_data/model1_seed_triage.jsonl.gz,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/backend/seed_data/nhamcs_2022_adult_test.csv.gz,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/backend/frozen/vendor/triage/epiload_final/sample_assessment.json,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/docs/original_requirements/EpiLoad_CS4177_Phase1_Sarah_Elshiaty_Corrected.pdf,student IDs redacted,excluded from reviewed import
+application/v0.9.9/REPORT_EVIDENCE/AUDIT_DEDUPLICATED.csv,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/REPORT_EVIDENCE/historical/AUDIT_DEDUPLICATED.csv,potential record-level or screen data; pending review,excluded from reviewed import
+application/v0.9.9/REPORT_EVIDENCE/local_windows/DESKTOP_AUDIT.json,potential record-level or screen data; pending review,excluded from reviewed import
+EpiLoad_Final_Presentation_Guide_Handoff.zip,identical to EpiLoad_Final_Presentation_Guide_Handoff(1).zip,excluded from reviewed import
+reports/source/EpiLoad_Overleaf(1)/project-details.tex,student ID/email redacted,excluded from reviewed import
+reports/source/EpiLoad_Overleaf_Final/figures/signature_mashael.png,private/derived,excluded from reviewed import
+reports/source/EpiLoad_Overleaf_Final/figures/signature_seifeldin.png,private/derived,excluded from reviewed import
+reports/source/EpiLoad_Overleaf_Final/figures/signature_sarah.png,private/derived,excluded from reviewed import
+reports/source/EpiLoad_Overleaf_Final/project-details.tex,student ID/email redacted,excluded from reviewed import
+reports/evidence/EpiLoad_Report_Evidence (2)(1)/REPORT_EVIDENCE/AUDIT_DEDUPLICATED.csv,potential record-level or screen data; pending review,excluded from reviewed import
+reports/evidence/EpiLoad_Report_Evidence (2)(1)/REPORT_EVIDENCE/historical/AUDIT_DEDUPLICATED.csv,potential record-level or screen data; pending review,excluded from reviewed import
+reports/evidence/EpiLoad_Report_Evidence (2)(1)/REPORT_EVIDENCE/local_windows/DESKTOP_AUDIT.json,potential record-level or screen data; pending review,excluded from reviewed import
+reports/evidence/EpiLoad_Report_Evidence (2)(1)/RAW_AUDITS/desktop-handoff-20261215-201517-000469.zip,nested archive pending review,excluded from reviewed import
+reports/evidence/EpiLoad_Report_Evidence (2)(1)/RAW_AUDITS/closure-20261215-162228-429165.zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Imbalance_Complete_Research_Package/EpiLoad_Imbalance_Research/historical/v3_unified/epiload_final/sample_assessment.json,potential record-level or screen data; pending review,excluded from reviewed import
+EpiLoad_Model1_Prototype.zip,identical to EpiLoad_Model1_Prototype(1).zip,excluded from reviewed import
+research/archives/EpiLoad_Model1_Real_Data_Expansion/data_expansion/sources/ed2016.zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Model1_Real_Data_Expansion/data_expansion/sources/ed2013.zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Model1_Real_Data_Expansion/data_expansion/sources/ed2015.zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Model1_Real_Data_Expansion/data_expansion/sources/ed2014.zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Model1_Real_Data_Expansion/data_expansion/sources/ed2017.zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Model1_Real_Data_Expansion/data_expansion/sources/ed2012.zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Model1_Regularization_Feature_Investigation/feature_regularization/results/expanded_lr_1_test_scores.npz,unreviewed format,excluded from reviewed import
+research/archives/EpiLoad_Model1_Regularization_Feature_Investigation/feature_regularization/results/expanded_rda_test_scores.npz,unreviewed format,excluded from reviewed import
+research/archives/EpiLoad_Model1_Regularization_Feature_Investigation/feature_regularization/results/ovr_test_scores.npz,unreviewed format,excluded from reviewed import
+research/archives/EpiLoad_Model1_Regularization_Feature_Investigation/feature_regularization/results/signature_audit.csv,private/derived,excluded from reviewed import
+research/archives/EpiLoad_Model1_Regularization_Feature_Investigation/feature_regularization/results/linear_test_scores.npz,unreviewed format,excluded from reviewed import
+research/archives/EpiLoad_Model1_Regularization_Feature_Investigation/feature_regularization/results/features_test_scores.npz,unreviewed format,excluded from reviewed import
+research/archives/EpiLoad_Model1_Regularization_Feature_Investigation/feature_regularization/results/expanded_lr_0.5_test_scores.npz,unreviewed format,excluded from reviewed import
+research/archives/EpiLoad_Model1_Regularization_Feature_Investigation/feature_regularization/results/missingness_test_scores.npz,unreviewed format,excluded from reviewed import
+research/archives/EpiLoad_Model1_Regularization_Feature_Investigation/feature_regularization/results/expanded_lr_0_test_scores.npz,unreviewed format,excluded from reviewed import
+research/archives/EpiLoad_Model2_Continuation_Package/epiload_model2_department_training_results.zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Model2_Continuation_Package/epiload_model2_warning_refinement.zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Model2_Continuation_Package/epiload_model2_targeted_validation.zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Model2_Verification_Stage1/source_archives/epiload_model2_targeted_validation (2).zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Model2_Verification_Stage1/source_archives/epiload_model2_warning_refinement (1).zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Model2_Verification_Stage1/source_archives/epiload_model2_department_training_results (1).zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Patient_Model_Codes_Only/EpiLoad_Model_Codes/data/reviewed.csv.gz,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/frontend/dist/favicon.png,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/frontend/dist/brand/logo-full.png,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/frontend/dist/brand/logo-icon.png,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/frontend/dist/brand/login-bg.jpg,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/frontend/dist/assets/index-DJlsPIYI.js,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/frontend/dist/assets/index-DLkX-aYq.css,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/frontend/dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/frontend/dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/frontend/dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/frontend/dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/frontend/dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/frontend/dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/frontend/dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/frontend/dist/index.html,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/frontend/tsconfig.tsbuildinfo,unreviewed format,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/backend/frozen/vendor/triage/epiload_final/sample_assessment.json,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/backend/seed_data/nhamcs_2022_adult_test.csv.gz,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/05_forecast.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/18_requests.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/23_outpatients.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/17_my_roster.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/09_model3_ranking.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/11_arrival.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/03_admin_system.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/04_manager_overview.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/13b_coordinator_home.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/07_nurse_intake.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/08_model1_result.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/06c_nurse_board.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/06b_nurse_home.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/02_admin_network.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/12_patient_history.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/15_models.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/06d_care_team.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/16_nurse_icu_unit.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/25_physician_home.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/24_guide.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/19_profile.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/10_incoming_request.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/20_unit_roster.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/21_head_nurse_home.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/01_login.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/13_regional_alerts.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/06_resources_beds.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/22_assignments.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_6/EpiLoad_Platform_v0_6/screenshots/14_phone_overview.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/frontend/dist/favicon.png,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/frontend/dist/brand/logo-full.png,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/frontend/dist/brand/logo-icon.png,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/frontend/dist/brand/login-bg.jpg,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/frontend/dist/assets/index-DLTEBoCt.css,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/frontend/dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/frontend/dist/assets/index-BW8TFO6k.js,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/frontend/dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/frontend/dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/frontend/dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/frontend/dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/frontend/dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/frontend/dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/frontend/dist/index.html,private/derived,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/frontend/tsconfig.tsbuildinfo,unreviewed format,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/backend/frozen/vendor/triage/epiload_final/sample_assessment.json,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/backend/seed_data/model1_seed_triage.jsonl.gz,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/backend/seed_data/nhamcs_2022_adult_test.csv.gz,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/05_forecast.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/18_requests.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/23_outpatients.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/17_my_roster.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/09_model3_ranking.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/11_arrival.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/03_admin_system.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/04_manager_overview.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/13b_coordinator_home.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/07_nurse_intake.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/08_model1_result.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/06c_nurse_board.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/06b_nurse_home.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/02_admin_network.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/12_patient_history.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/15_models.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/06d_care_team.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/16_nurse_icu_unit.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/25_physician_home.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/24_guide.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/19_profile.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/10_incoming_request.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/20_unit_roster.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/21_head_nurse_home.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/01_login.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/13_regional_alerts.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/06_resources_beds.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/22_assignments.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_Platform_v0_7_1/EpiLoad_Platform_v0_7_1/screenshots/14_phone_overview.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_System_v0_1/EpiLoad_app/screenshots/arrival.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_System_v0_1/EpiLoad_app/screenshots/coordination.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_System_v0_1/EpiLoad_app/screenshots/forecast.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_System_v0_1/EpiLoad_app/screenshots/login.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_System_v0_1/EpiLoad_app/screenshots/manager.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_System_v0_1/EpiLoad_app/screenshots/nurse.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_System_v0_1/EpiLoad_app/screenshots/regional.png,potential record-level or screen data; pending review,excluded from reviewed import
+application/history/EpiLoad_System_v0_1/EpiLoad_app/vendor/triage/epiload_final/sample_assessment.json,potential record-level or screen data; pending review,excluded from reviewed import
+research/archives/EpiLoad_Three_Model_Integration_Research_v1_3/results/assessment_outputs.jsonl,unreviewed format,excluded from reviewed import
+research/archives/EpiLoad_Three_Model_Integration_Research_v1_3/results/synthetic_assessment_inputs.jsonl,unreviewed format,excluded from reviewed import
+research/archives/EpiLoad_Three_Model_Integration_Research_v1_3/source_archives/epiload_model1_v3_unified_research (1).zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Three_Model_Integration_Research_v1_3/source_archives/EpiLoad_Model3_Audited_Model2_Integration_v1_1.zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Three_Model_Integration_Research_v1_3/source_archives/EpiLoad_Seven_Day_Model2_Model3_Pilot.zip,nested archive pending review,excluded from reviewed import
+research/archives/EpiLoad_Three_Model_Integration_Research_v1_3/source_archives/EpiLoad_Model2_Warning_Optimization_Final_Trial.zip,nested archive pending review,excluded from reviewed import
+research/archives/epiload_model1_v3_unified_research (1)(1)/epiload_final/sample_assessment.json,potential record-level or screen data; pending review,excluded from reviewed import
+research/archives/epiload_model1_v3_unified_research (1)(1)/epiload_dual/ktas_s2.xlsx,unreviewed format,excluded from reviewed import
+research/archives/epiload_model1_v3_unified_research (1)(1)/epiload_dual/ktas_s1.xlsx,unreviewed format,excluded from reviewed import
+epiload_model1_v3_unified_research (1)(2).zip,identical to epiload_model1_v3_unified_research (1)(1).zip,excluded from reviewed import
+epiload_model1_v3_unified_research (1).zip,identical to epiload_model1_v3_unified_research (1)(1).zip,excluded from reviewed import
+reports/EpiLoad_FOR_REVIEW(1).pdf,student IDs redacted,excluded from reviewed import
+EpiLoad-Defense/assets/demo.mp4,large video pending,excluded from reviewed import
+EpiLoad-Defense/assets/opening.mp4,large video pending,excluded from reviewed import
+presentations/defense/EpiLoad-Defense (4)(1)/EpiLoad-Defense/EpiLoad-Defense.html,potential secret,excluded from reviewed import
+assets/opening.mp4,large video pending,excluded from reviewed import
+EpiLoad_CS4177_Phase1_LaTeX_Source.zip,EpiLoad_CS4177_Submission_Source/project-details.tex,excluded from earlier archive import
+EpiLoad_CS4177_Phase1_LaTeX_Source.zip,EpiLoad_CS4177_Submission_Source/main.bbl,excluded from earlier archive import
+EpiLoad_CS4177_Phase1_LaTeX_Source.zip,EpiLoad_CS4177_Submission_Source/figures/signature_1.png,excluded from earlier archive import
+EpiLoad_CS4177_Phase1_LaTeX_Source.zip,EpiLoad_CS4177_Submission_Source/figures/signature_3.png,excluded from earlier archive import
+EpiLoad_CS4177_Phase1_LaTeX_Source.zip,EpiLoad_CS4177_Submission_Source/figures/signature_2.png,excluded from earlier archive import
+EpiLoad_Integrated_LaTeX_Source.zip,EpiLoad_Integrated_Source/project-details.tex,excluded from earlier archive import
+epiload_20_model_feature_benchmark.zip,epiload_stage4/nhamcs_engineered.csv,excluded from earlier archive import
+epiload_icu_patient_flow_pilot.zip,ireland_predictions.csv.gz,excluded from earlier archive import
+epiload_ktas_focused_improvement.zip,predictions.csv.gz,excluded from earlier archive import
+epiload_model1_advanced_refinement.zip,epiload_refinement/upper__compact__lgbm_rare2.npz,excluded from earlier archive import
+epiload_model1_advanced_refinement.zip,epiload_refinement/gate__full__lr_rare2.npz,excluded from earlier archive import
+epiload_model1_advanced_refinement.zip,epiload_refinement/gate__compact__lgbm_rare2.npz,excluded from earlier archive import
+epiload_model1_advanced_refinement.zip,epiload_refinement/upper__full__lr_rare2.npz,excluded from earlier archive import
+epiload_model1_advanced_refinement.zip,epiload_refinement/gate__full__lr_c01.npz,excluded from earlier archive import
+epiload_model1_advanced_refinement.zip,epiload_refinement/lower__compact__lgbm_rare2.npz,excluded from earlier archive import
+epiload_model1_advanced_refinement.zip,epiload_refinement/gate__compact__lgbm_rare1.npz,excluded from earlier archive import
+epiload_model1_advanced_refinement.zip,epiload_refinement/upper__compact__lgbm_rare1.npz,excluded from earlier archive import
+epiload_model1_advanced_refinement.zip,epiload_refinement/lower__full__lr_c01.npz,excluded from earlier archive import
+epiload_model1_advanced_refinement.zip,epiload_refinement/lower__compact__lgbm_rare1.npz,excluded from earlier archive import
+epiload_model1_advanced_refinement.zip,epiload_refinement/upper__full__lr_c01.npz,excluded from earlier archive import
+epiload_model1_final_research.zip,epiload_stage4/nhamcs_engineered.csv,excluded from earlier archive import
+epiload_model1_hybrid_prototype.zip,epiload_stage4/nhamcs_engineered.csv,excluded from earlier archive import
+epiload_model1_v2_dual_research.zip,epiload_stage4/nhamcs_engineered.csv,excluded from earlier archive import
+epiload_model1_v4_cdc_initial_audit.zip,provisional_unique_signature_matches.csv.gz,excluded from earlier archive import
+epiload_model1_v4_deep_preprocessing.zip,baseline_predictions.csv.gz,excluded from earlier archive import
+epiload_model1_v4_deep_preprocessing.zip,pilot_predictions.csv.gz,excluded from earlier archive import
+epiload_model1_v4_deep_preprocessing.zip,resume.exit,excluded from earlier archive import
+epiload_model1_v4_stage1_audit.zip,nhamcs_missing_by_age.csv,excluded from earlier archive import
+epiload_model1_v4_stage1_audit.zip,nhamcs_year_age_classes.csv,excluded from earlier archive import
+epiload_model1_v4_stage3_preprocessing.zip,epiload_model1_v4_stage3_preprocessing/nhamcs_v4_intake_features.csv.gz,excluded from earlier archive import
+epiload_model1_v4_stage3_preprocessing.zip,epiload_model1_v4_stage3_preprocessing/nhamcs_v4_outcomes_secondary_only.csv.gz,excluded from earlier archive import
+epiload_model2_extended_robustness.zip,clean_predictions.npz,excluded from earlier archive import
+epiload_model2_final_targeted_experiment.zip,predictions.csv.gz,excluded from earlier archive import
+epiload_model2_training_benchmark.zip,risk_validation_predictions.npz,excluded from earlier archive import
+epiload_model2_training_benchmark.zip,validation_predictions.npz,excluded from earlier archive import
+epiload_model2_v3_stage2_targeted.zip,predictions.csv.gz,excluded from earlier archive import
+epiload_optimization_research.zip,epiload_optimized/V5_predictions.npz,excluded from earlier archive import
+epiload_optimization_research.zip,epiload_optimized/combined_predictions.npz,excluded from earlier archive import
+epiload_robustness_improvement.zip,epiload_robust_training/predictions.csv.gz,excluded from earlier archive import
+epiload_robustness_improvement.zip,epiload_robust_training/extended/predictions.csv.gz,excluded from earlier archive import
+epiload_stage2_preprocessing.zip,epiload_stage2/nhamcs_vitals_precleaned.csv,excluded from earlier archive import
+epiload_stage4_feature_engineering.zip,epiload_stage4/nhamcs_engineered.csv,excluded from earlier archive import

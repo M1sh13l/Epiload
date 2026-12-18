@@ -40,15 +40,21 @@ The architecture describes the EpiLoad prototype and research history; source-co
 - [research/MODEL_1_TRIAGE.md](research/MODEL_1_TRIAGE.md) — triage dataset, audit, experiments and reported metrics.
 - [research/MODEL_2_FORECASTING.md](research/MODEL_2_FORECASTING.md) — forecast data, development and evaluation caveats.
 - [research/MODULE_3_REFERRALS.md](research/MODULE_3_REFERRALS.md) — explainable hospital matching and human authorization.
-- [docs/EVIDENCE_AND_SOURCE_INVENTORY.md](docs/EVIDENCE_AND_SOURCE_INVENTORY.md) — external project files identified for a later reviewed import.
+- [docs/EVIDENCE_AND_SOURCE_INVENTORY.md](docs/EVIDENCE_AND_SOURCE_INVENTORY.md) — historical inventory of external project files, superseded by the import status below.
 - [docs/ROADMAP.md](docs/ROADMAP.md) — remaining engineering and validation work.
 - [SECURITY.md](SECURITY.md) — safe handling of clinical, synthetic and proprietary data.
 
-## Current publishing status
-This repository began with only a README. The documents added in December 2026 consolidate **available research notes and prior project descriptions**. They are **not substitutes** for the actual application code, notebooks, archived experimental outputs, model binaries, reports or presentation files. These remain to be imported separately after review; see the [source inventory](docs/EVIDENCE_AND_SOURCE_INVENTORY.md). Do not treat any stated research metric as a certified final test result.
+## Original project files — reviewed import (December 18, 2026)
+- [Current application v0.9.9](application/v0.9.9/) — actual backend, frontend, model artifacts, configuration, documentation, seed data and test code.
+- [Historical application snapshots](application/history/) — retained versions in independent ZIP parts.
+- [Research](research/) — original experiment scripts, notebooks, evaluation outputs, research archives and earlier work.
+- [Reports](reports/) — report files and evidence packages.
+- [Presentations](presentations/) — slide decks and presentation materials.
+
+See [import status](docs/IMPORT_STATUS.md), the [verified file manifest](docs/VERIFIED_IMPORT_MANIFEST.csv), and the [exclusion log](docs/IMPORT_EXCLUSIONS.csv). The import contains actual files, not just summaries. It is a reviewed subset, not an assertion that every historical attachment was retrieved or that every dependency or dataset is present.
 
 ## Reproduction
-An executable end-to-end environment cannot yet be reliably reproduced from this repository alone. After importing and reviewing the actual source snapshots, document the exact dependency versions, environment variables, database migrations, model artifact provenance, and test instructions.
+Start with the instructions and dependency/configuration files in [application/v0.9.9](application/v0.9.9/). Use synthetic or appropriately authorized data. Existing test code was imported, but the application and tests have not been executed or independently validated during the import. Historical ZIP parts are separate archives: extract each part to the same destination for its version, rather than concatenating the ZIP bytes.
 
 ## Ethics and data
 Use only appropriately licensed, de-identified or synthetic datasets. Never commit credentials, private patient data, student IDs, personal signatures, or real hospital operational records. Treat model predictions as advisory only.
